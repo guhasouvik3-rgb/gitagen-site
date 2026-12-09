@@ -30,6 +30,7 @@
 @font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Tiro;font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Caveat;font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.2.6/files/caveat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}
 
@@ -58,8 +59,9 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.1}
 .sub{font-size:clamp(18px,1.6vw,20px);color:var(--ink2);max-width:36em;text-wrap:pretty}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:14px;background:var(--peacock);color:#fff;font-family:var(--serif);font-size:20px;text-decoration:none;transition:background .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
-.btn:hover{background:var(--peacock-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,#237A73,var(--peacock) 55%,#17524E);color:#fff;font-family:var(--serif);font-size:20px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -10px rgba(29,101,96,.7);transition:filter .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{filter:brightness(1.08)}
+.btn.gold{background:linear-gradient(180deg,#F6D58C,#D9A441);color:#241A08;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -10px rgba(217,164,65,.8)}
 .btn:active{transform:scale(.97)}
 .btn.sm{height:42px;padding:0 18px;font-size:17px;border-radius:12px}
 
@@ -186,12 +188,66 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.1}
 @media (max-width:860px){.mood-grid{grid-template-columns:1fr}.mood-card{order:-1}}
 
 /* every day */
-.daily{padding:0 0 clamp(80px,10vw,140px)}
-.daily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,56px)}
-.daily h3{font-size:26px;line-height:1.2}
-.daily p{margin-top:12px;color:var(--ink2);font-size:17px}
-.daily .rule{margin-bottom:22px;width:28px}
-@media (max-width:860px){.daily-grid{grid-template-columns:1fr}}
+/* ask the gita */
+.ask{position:relative;background:radial-gradient(90% 70% at 78% 40%,#262D58 0%,#141A36 55%,#0D1124 100%);color:#fff;padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.ask::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 76% 42%,rgba(242,207,126,.14),transparent 70%);pointer-events:none}
+.ask-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,470px);gap:clamp(40px,7vw,110px);align-items:center}
+.ask .sk{color:#E2B25A;font-size:24px;margin-bottom:14px}
+.ask h2{color:#fff}
+.ask .sub{color:rgba(255,255,255,.78);margin-top:20px}
+.ask-points{list-style:none;margin-top:32px;display:grid;gap:16px;max-width:34em}
+.ask-points li{padding-left:26px;position:relative;color:rgba(255,255,255,.74);font-size:17px}
+.ask-points li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#F6D58C,#D9A441);box-shadow:0 0 12px rgba(242,207,126,.7)}
+.ask-points b{color:#fff;font-weight:600}
+.chat{border-radius:28px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(242,207,126,.25);box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.chat .q{margin-left:auto;max-width:82%;background:var(--peacock);border-radius:20px 20px 6px 20px;padding:12px 16px;font-size:16px;line-height:1.45}
+.chat .a{margin-top:14px;background:#FBF8F2;color:var(--ink);border-radius:20px;padding:20px 22px;font-family:var(--serif);font-size:18px;line-height:1.55}
+.chat .a p+p{margin-top:10px}
+.chat .a i{font-style:normal;font-family:var(--sans);font-size:13px;font-weight:600;color:#8E6218;border-bottom:1px solid #C8902C;margin-left:2px}
+.chat .fineprint{margin-top:12px;font-size:13px;color:rgba(255,255,255,.55);text-align:center}
+@media (max-width:860px){.ask-grid{grid-template-columns:1fr}}
+
+/* comics */
+.comics{padding:clamp(80px,10vw,140px) 0;background:linear-gradient(180deg,var(--paper) 0,#F3ECDD 100%)}
+.comics-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.comics-head .sub{justify-self:end}
+.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(44px,6vw,72px)}
+.panels figure{background:#fff;padding:10px 10px 14px;border-radius:18px;box-shadow:0 24px 44px -26px rgba(60,40,10,.45),0 0 0 1px rgba(142,98,24,.12)}
+.panels img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.panels figcaption{margin-top:12px;font-size:14px;color:var(--ink2);text-align:center}
+@media (max-width:860px){.comics-head{grid-template-columns:1fr}.comics-head .sub{justify-self:start}.panels{grid-template-columns:repeat(2,1fr)}}
+
+/* every day */
+.daily{padding:clamp(80px,10vw,140px) 0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin-top:clamp(40px,5vw,64px)}
+.ftr h3{font-size:28px;line-height:1.2;margin-top:24px}
+.ftr p{margin-top:10px;color:var(--ink2);font-size:17px}
+.viz{height:260px;border-radius:24px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.listen{background:radial-gradient(90% 90% at 50% 30%,#242B54,#121731);flex-direction:column;gap:14px;padding:0 28px}
+.voice{width:100%;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);font-size:13px}
+.voice.on{border-color:rgba(242,207,126,.5);color:#F6D58C;background:rgba(242,207,126,.08)}
+.voice svg{width:100%;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.widget{background:#E9E2D3;gap:16px}
+.w-art{width:150px;height:150px;border-radius:30px;background:url(/img/m-night.webp) center/cover;position:relative;overflow:hidden;box-shadow:0 18px 30px -14px rgba(20,20,40,.5);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.w-art::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,10,24,.85))}
+.w-v,.w-r{position:relative;color:#fff;margin:0}
+.w-v{font-family:var(--serif);font-size:15px;line-height:1.25}
+.w-r{font-size:11px;opacity:.75;margin-top:4px}
+.w-streak{width:150px;height:150px;border-radius:30px;background:#131A2E;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);align-content:center;justify-items:center;row-gap:8px;padding:16px;box-shadow:0 18px 30px -14px rgba(20,20,40,.5)}
+.w-streak b{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:#F6D58C}
+.w-streak span{grid-column:1/-1;font-size:12px;opacity:.7;margin-top:-4px}
+.w-streak i{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#E2B25A;box-shadow:0 0 8px rgba(242,207,126,.7)}
+.w-streak i.off{background:rgba(255,255,255,.18);box-shadow:none}
+.pol{background:radial-gradient(90% 90% at 50% 30%,#F4EDE0,#E4D8C2)}
+.polaroid{width:170px;background:#FFFDF8;padding:10px 10px 12px;transform:rotate(-3deg);box-shadow:0 22px 34px -16px rgba(60,40,10,.55);position:relative}
+.polaroid .pin{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6D58C,#A8782C 70%);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.polaroid .ph{height:118px;background:url(/img/m-work.webp) center/cover}
+.polaroid .cap{font-family:Caveat,cursive;font-size:20px;color:#1E1B2E;margin-top:6px;line-height:1}
+.polaroid .pv{font-family:var(--serif);font-size:12px;line-height:1.3;color:#2A2740;margin-top:4px}
+.polaroid .pl{font-size:9px;color:#8E6218;margin-top:6px}
+.daily-note{margin-top:clamp(32px,4vw,48px);padding-top:24px;border-top:1px solid var(--line);color:var(--ink2);font-size:17px}
+@media (max-width:860px){.feat{grid-template-columns:1fr}}
+
 
 /* pricing */
 .price{background:var(--paper2);padding:clamp(80px,10vw,140px) 0}
@@ -234,11 +290,11 @@ details p{padding:0 0 24px;color:var(--ink2);max-width:36em}
 .join .sub{color:rgba(255,255,255,.78);margin-top:18px}
 .join .sk{color:var(--gold-l);font-size:22px;margin-bottom:22px}
 .f{display:flex;gap:10px;margin-top:36px;max-width:500px}
-.f input{flex:1;min-width:0;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;padding:0 18px;font:inherit;font-size:17px}
+.f input{flex:1;min-width:0;height:56px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;padding:0 18px;font:inherit;font-size:17px}
 .f input::placeholder{color:rgba(255,255,255,.45)}
 .f input:focus{outline:none;border-color:var(--gold-l);background:rgba(255,255,255,.1)}
-.f button{height:56px;padding:0 24px;border-radius:14px;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:19px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
-.f button:hover{background:#fff}
+.f button{height:56px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,#F6D58C,#D9A441);color:#241A08;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 30px -12px rgba(217,164,65,.8);font-family:var(--serif);font-size:19px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.f button:hover{filter:brightness(1.06)}
 .f button:active{transform:scale(.97)}
 .f button:disabled{cursor:default}
 .f.shake{animation:shake .4s}
@@ -279,7 +335,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  <div class="wrap">
   <a class="brand" href="#top" aria-label="Gita Gen home"><i aria-hidden="true">गी</i><b aria-hidden="true"></b>Gita Gen</a>
   <nav class="nav-links" aria-label="Page">
-   <a href="#inside">The app</a><a href="#stories">Stories</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+   <a href="#inside">The app</a><a href="#ask">Ask the Gita</a><a href="#comics">Comics</a><a href="#stories">Stories</a><a href="#pricing">Pricing</a>
   </nav>
   <a class="btn sm" href="#join">Join the waitlist</a>
  </div>
@@ -292,7 +348,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <p class="tr" lang="sa-Latn">karmaṇy evādhikāras te mā phaleṣu kadācana</p>
   <hr class="rule">
   <h1>Do your work.<br>Let go of how<br>it turns out.</h1>
-  <p class="lede"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen and painted stories from the Mahabharata. For everyone who grew up Hindu and never got to read it. Five minutes a day.</p>
+  <p class="lede"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
   <div class="cta">
    <a class="btn" href="#join">Join the waitlist</a>
    <span class="when">Coming to iPhone in early 2027</span>
@@ -317,17 +373,42 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
   <div class="phones">
    <figure class="rv">
-    <div class="phone"><div class="scr"><img src="/img/app-feed.webp" alt="Gita Gen screen showing verse 2.14 in plain English with the Sanskrit underneath" width="720" height="1561" loading="lazy"></div></div>
-    <figcaption><b>One verse at a time</b><span>Plain English first, the Sanskrit right underneath. Swipe up for the next one.</span></figcaption>
+    <div class="phone"><div class="scr"><img src="/img/app-read.webp" alt="Gita Gen reader: verse 2.47 in plain English over a painting of Krishna at sunrise, with the Sanskrit underneath" width="786" height="1704" loading="lazy"></div></div>
+    <figcaption><b>One verse, one painting</b><span>Each verse fills the screen over its own painting, with the Sanskrit underneath. Tap play and it reads to you.</span></figcaption>
    </figure>
    <figure class="rv">
-    <div class="phone"><div class="scr"><img src="/img/app-sheet.webp" alt="Gita Gen screen explaining what verse 2.14 means, with the Sanskrit and each word translated" width="720" height="1561" loading="lazy"></div></div>
-    <figcaption><b>Tap to understand it</b><span>What the verse means, what it could mean for your day, and every Sanskrit word explained.</span></figcaption>
+    <div class="phone"><div class="scr"><img src="/img/app-ask.webp" alt="Ask the Gita: a question about exam stress answered from verses 1.29, 2.47 and 2.71, each linked" width="786" height="1704" loading="lazy"></div></div>
+    <figcaption><b>Ask what you’re carrying</b><span>Answers come only from the Gita’s verses, and every verse is linked so you can read it yourself.</span></figcaption>
    </figure>
    <figure class="rv">
-    <div class="phone"><div class="scr"><img src="/img/app-story-2.webp" alt="A painted story in Gita Gen: Arjuna sits in the chariot while Krishna holds the reins" width="720" height="1561" loading="lazy"></div></div>
-    <figcaption><b>Stories, painted</b><span>Two minutes from the Mahabharata, told in paintings you tap through.</span></figcaption>
+    <div class="phone"><div class="scr"><img src="/img/app-comic.webp" alt="Gita Gen comic: Arjuna sits with his bow on the chariot floor while Krishna stands beside him" width="786" height="1704" loading="lazy"></div></div>
+    <figcaption><b>A comic for every chapter</b><span>Eight warm panels a chapter, made for kids and lovely for grown-ups.</span></figcaption>
    </figure>
+  </div>
+ </div>
+</section>
+
+
+<section class="ask" id="ask" aria-labelledby="ask-h">
+ <div class="wrap ask-grid">
+  <div class="rv">
+   <p class="sk" lang="sa">पृच्छ</p>
+   <h2 id="ask-h">Ask the Gita what you’re carrying.</h2>
+   <p class="sub">Exams, a breakup, a parent who is ill, a job you can’t stand. Type it in your own words. The answer comes only from the Gita’s verses, in plain English, with every verse linked.</p>
+   <ul class="ask-points">
+    <li><b>Only the Gita.</b> It answers from the verses and says so when a question is outside them.</li>
+    <li><b>Never pretends to be Krishna.</b> It tells you what Krishna says, and where.</li>
+    <li><b>Care first.</b> If someone is struggling, it shows helplines before anything else.</li>
+   </ul>
+  </div>
+  <div class="chat rv" role="img" aria-label="An example question and answer from Ask the Gita">
+   <p class="q">I’m anxious about my exams and whether I’ll do well.</p>
+   <div class="a">
+    <p>Feeling anxious before a big test is natural. Even Arjuna felt his hands shake when everything was at stake <i>1.29</i>.</p>
+    <p>Krishna’s advice is to put your heart into the work and let the result go <i>2.47</i>. You can study; you can’t control the score.</p>
+    <p>When you stop craving one result, the mind finds peace <i>2.71</i>.</p>
+   </div>
+   <p class="fineprint">A real answer from the app. Answers are written by AI from our plain-English verses.</p>
   </div>
  </div>
 </section>
@@ -358,6 +439,22 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  </div>
 </section>
 
+
+<section class="comics" id="comics" aria-labelledby="comics-h">
+ <div class="wrap">
+  <div class="comics-head rv">
+   <h2 id="comics-h">The Gita as a comic. For your kids, and for you.</h2>
+   <p class="sub">Every chapter told in eight warm, painted panels, with the words typeset clearly beside them. Read it together at bedtime, then tap through to the real verses.</p>
+  </div>
+  <div class="panels">
+   <figure class="rv"><img src="/img/comic-01-08.webp" alt="Arjuna sits on the chariot floor, sorrowful, as Krishna reaches out to him" width="640" height="800" loading="lazy"><figcaption>Chapter 1 · Arjuna’s sorrow</figcaption></figure>
+   <figure class="rv"><img src="/img/comic-02-04.webp" alt="Krishna begins to teach Arjuna on the chariot" width="640" height="800" loading="lazy"><figcaption>Chapter 2 · Stand up, Arjuna</figcaption></figure>
+   <figure class="rv"><img src="/img/comic-05-05.webp" alt="Arjuna gently pats a dog, seeing the same spark in every being" width="640" height="800" loading="lazy"><figcaption>Chapter 5 · The lotus leaf</figcaption></figure>
+   <figure class="rv"><img src="/img/comic-07-08.webp" alt="Krishna and Arjuna by a river at golden hour" width="640" height="800" loading="lazy"><figcaption>Chapter 7 · Pearls on a thread</figcaption></figure>
+  </div>
+ </div>
+</section>
+
 <section class="moods" aria-labelledby="mood-h">
  <div class="wrap">
   <div class="rv">
@@ -372,10 +469,31 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <section class="daily" aria-label="Every day">
- <div class="wrap daily-grid">
-  <div class="rv"><hr class="rule"><h3>A verse on your Home Screen</h3><p>A widget puts today’s verse on your Home Screen and Lock Screen, in the same plain English.</p></div>
-  <div class="rv"><hr class="rule"><h3>One gentle reminder</h3><p>At the time you choose, and never more than once a day. Finished today’s reading? Then there’s no reminder at all.</p></div>
-  <div class="rv"><hr class="rule"><h3>Share any verse, free</h3><p>Every verse has its own link. Anyone you send it to can read it in their browser without downloading anything.</p></div>
+ <div class="wrap">
+  <h2 class="rv">Made for every day.</h2>
+  <div class="feat">
+   <div class="ftr rv">
+    <div class="viz listen" aria-hidden="true">
+     <div class="voice on"><span>Warm female voice</span><svg viewBox="0 0 120 24"><path d="M2 12h6M12 6v12M18 3v18M24 8v8M30 5v14M36 9v6M42 2v20M48 7v10M54 10v4M60 4v16M66 8v8M72 3v18M78 9v6M84 6v12M90 10v4M96 5v14M102 9v6M108 11v2M114 12h4"/></svg></div>
+     <div class="voice"><span>Warm male voice</span><svg viewBox="0 0 120 24"><path d="M2 12h6M12 9v6M18 5v14M24 10v4M30 3v18M36 8v8M42 6v12M48 10v4M54 4v16M60 9v6M66 2v20M72 8v8M78 5v14M84 10v4M90 7v10M96 11v2M102 6v12M108 10v4M114 12h4"/></svg></div>
+    </div>
+    <h3>Read to you</h3><p>Every verse and its meaning, read slowly in a warm voice. Pick a female or male narrator, press play, and the reader turns the pages for you.</p>
+   </div>
+   <div class="ftr rv">
+    <div class="viz widget" aria-hidden="true">
+     <div class="w-art"><p class="w-v">Let go of how it turns out.</p><p class="w-r">Gita 2.47</p></div>
+     <div class="w-streak"><b>12</b><span>days</span><i></i><i></i><i></i><i class="off"></i></div>
+    </div>
+    <h3>Painted widgets</h3><p>A verse over a painting on your Home Screen that changes through the day, and a small streak of lamps you light by reading.</p>
+   </div>
+   <div class="ftr rv">
+    <div class="viz pol" aria-hidden="true">
+     <div class="polaroid"><span class="pin"></span><div class="ph"></div><p class="cap">Gita 2.47</p><p class="pv">Do your work, but let go of how it turns out.</p><p class="pl">gitagen.com/v/2-47</p></div>
+    </div>
+    <h3>Share it like a photo</h3><p>Any verse becomes a pinned Polaroid you can send. Whoever opens the link reads the verse free, no download needed.</p>
+   </div>
+  </div>
+  <p class="rv daily-note">And one gentle reminder a day at the time you choose. Finished today’s reading? Then there’s no reminder at all.</p>
  </div>
 </section>
 
@@ -386,7 +504,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <p class="sub" style="margin-top:18px">Try everything free for 14 days. We remind you two days before your trial ends, and you can cancel in your iPhone Settings.</p>
   </div>
   <div class="plans rv">
-   <div class="plan main"><p class="nm">Yearly <span class="note">Best value</span></p><p class="amt">$39.99</p><p class="per">a year, after 14 days free</p><p>About 77 cents a week for all 700 verses, the stories and the widgets.</p></div>
+   <div class="plan main"><p class="nm">Yearly <span class="note">Best value</span></p><p class="amt">$39.99</p><p class="per">a year, after 14 days free</p><p>About 77 cents a week for all 700 verses, Ask the Gita, audio, comics, stories and widgets.</p></div>
    <div class="plan"><p class="nm">Family</p><p class="amt">$59.99</p><p class="per">a year for up to 6 people, after 14 days free</p><p>Everything in Yearly, for the whole family.</p></div>
    <div class="plan"><p class="nm">Monthly</p><p class="amt">$7.99</p><p class="per">a month, no trial</p><p>Everything in Yearly, if you’d rather not commit.</p></div>
   </div>
@@ -409,6 +527,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <details><summary>Who makes the paintings?</summary><p>The paintings are made for Gita Gen with the help of AI image tools, then chosen and arranged by us. Krishna and Arjuna are shown from behind or at a distance, out of respect.</p></details>
    <details><summary>I don’t read Sanskrit or Hindi. Is that a problem?</summary><p>Not at all. Gita Gen is written for exactly that. English comes first, and the Sanskrit is there whenever you want it, with every word explained.</p></details>
    <details><summary>I’m not Hindu. Is it for me?</summary><p>Yes. Anyone curious about the Gita is welcome. No background needed.</p></details>
+   <details><summary>Is Ask the Gita a chatbot?</summary><p>It uses AI to write each answer, but only from the Gita’s verses in our plain English, and it links every verse it uses so you can check it. It won’t pretend to be Krishna, won’t give medical, legal or money advice, and shows helplines first if someone is struggling.</p></details>
+   <details><summary>Can I listen instead of reading?</summary><p>Yes. Every verse and its meaning is read aloud in a warm, calm voice. Choose a female or male narrator in your profile.</p></details>
+   <details><summary>Is it good for kids?</summary><p>Yes. Each chapter has a gentle picture-book comic, and the plain English is written so a 12-year-old can follow it. The Family plan covers up to six people.</p></details>
    <details><summary>When can I get it?</summary><p>Gita Gen is coming to iPhone in early 2027, with Android after that. Join the waitlist and we’ll email you the day it’s ready.</p></details>
   </div>
  </div>
