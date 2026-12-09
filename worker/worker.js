@@ -1,4 +1,4 @@
-const SHA = 'd349f3092082783599acb49a21bd9ad9b86ec372';
+const SHA = 'b3392a6df762bb55b5edb72a4ba9007ae4ef559e';
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
 const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8' };
 const PAGES = { '/': '/index.html', '/privacy': '/privacy.html' };
