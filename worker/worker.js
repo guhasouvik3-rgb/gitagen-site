@@ -90,10 +90,14 @@ function cosine(a, b) {
   for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
   return d / (Math.sqrt(na * nb) || 1);
 }
-async function bump(env, key, limit) {
-  const n = Number((await env.PRIVATE.get(key)) || 0);
+// Question limits are counted in the edge cache, not KV: free KV allows only 1,000 writes a day.
+// They are soft limits (counted per Cloudflare location, and the cache can forget), which is enough to stop abuse.
+async function bump(key, limit) {
+  const req = new Request(`https://gitagen.com/__rl/${encodeURIComponent(key)}`);
+  const hit = await caches.default.match(req);
+  const n = hit ? Number(await hit.text()) || 0 : 0;
   if (n >= limit) return false;
-  await env.PRIVATE.put(key, String(n + 1), { expirationTtl: 172800 });
+  await caches.default.put(req, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=172800' } }));
   return true;
 }
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
@@ -105,8 +109,8 @@ async function ask(request, env) {
   const device = String(body.device || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64);
   if (!question || !device) return json({ error: 'bad request' }, 400);
   const day = new Date().toISOString().slice(0, 10);
-  if (!(await bump(env, `rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
-  if (!(await bump(env, `rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
+  if (!(await bump(`rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
+  if (!(await bump(`rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
 
   const [index, key] = await Promise.all([loadIndex(env), geminiKey(env)]);
   if (!index || !key) return json({ error: 'unavailable', message: 'Ask the Gita is being set up. Please try again soon.' }, 503);
