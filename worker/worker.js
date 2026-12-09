@@ -249,6 +249,19 @@ export default {
       const page = await versePage(env, Number(vp[1]), Number(vp[2])).catch(() => null);
       if (page) return page;
     }
+    // The list of narrated verses per voice: uploaded by the narration Action, read by the app.
+    if (url.pathname === '/audio-upload/manifest.json' && request.method === 'PUT') {
+      const ok = await verifyGithubOidc((request.headers.get('authorization') || '').replace(/^Bearer /, '')).catch(() => false);
+      if (!ok) return new Response('Forbidden', { status: 403 });
+      const text = await request.text();
+      JSON.parse(text);
+      await env.AUDIO.put('manifest.json', text);
+      return new Response('Saved', { status: 201 });
+    }
+    if (url.pathname === '/audio/manifest.json' && request.method === 'GET') {
+      const text = (await env.AUDIO.get('manifest.json', { cacheTtl: 300 })) || '{"female":[],"male":[]}';
+      return new Response(text, { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
+    }
     const up = UPLOAD_RE.exec(url.pathname);
     if (up) {
       if (request.method !== 'PUT' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
