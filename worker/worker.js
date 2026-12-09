@@ -150,6 +150,76 @@ async function ask(request, env) {
   return json({ answer, verses: cited.length ? cited : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null });
 }
 
+// ---- Verse pages: gitagen.com/v/2-47 -------------------------------------------------------------
+// Where shared Polaroid cards point. Built from the Ask the Gita index, which holds every verse.
+const ART = ['hero-ghats', 'dawn-wide', 'dusk-wide', 'hero-chariot-end', 'm-work', 'm-mind', 'm-doubt', 'm-grief', 'm-roots', 'm-night', 'm-season', 'm-compare'];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const FONTS = `@font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Tiro;font-style:italic;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}`;
+
+async function versePage(env, ch, v) {
+  const id = `${ch}.${v}`;
+  const index = await loadIndex(env);
+  const verse = index && index.verses.find((x) => x.id === id);
+  if (!verse) return null;
+  const art = ART[(ch * 7 + v) % ART.length];
+  const first = verse.en.split(/(?<=[.!?])\s/)[0];
+  const title = `Gita ${id}: ${first}`;
+  const who = verse.speaker && verse.speaker !== 'Narrator' ? verse.speaker : '';
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(verse.en)}">
+<link rel="canonical" href="https://gitagen.com/v/${ch}-${v}">
+<meta property="og:site_name" content="Gita Gen"><meta property="og:type" content="article">
+<meta property="og:url" content="https://gitagen.com/v/${ch}-${v}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="Bhagavad Gita ${id} in plain English, from Gita Gen.">
+<meta property="og:image" content="https://gitagen.com/img/og-chariot.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gitagen.com/img/og-chariot.jpg">
+<meta name="theme-color" content="#131A2E">
+<style>
+${FONTS}
+*{box-sizing:border-box;margin:0}
+html,body{background:#131A2E;color:#fff;font-family:Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.art{position:fixed;inset:0;background:url(/img/${art}.webp) center/cover no-repeat}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,20,.45) 0%,rgba(8,10,20,.2) 22%,rgba(8,10,20,.78) 48%,rgba(8,10,20,.95) 100%)}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;max-width:640px;margin:0 auto;padding:28px 24px calc(32px + env(safe-area-inset-bottom))}
+.top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Tiro,serif;font-size:19px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo b{color:#E2B25A;font-weight:400;font-size:22px}
+.who{font-family:Tiro,serif;font-style:italic;color:#E2B25A;font-size:19px;margin-bottom:10px}
+h1{font-family:Tiro,serif;font-weight:400;text-shadow:0 1px 14px rgba(0,0,0,.45);font-size:clamp(28px,7vw,40px);line-height:1.22;letter-spacing:-.005em}
+.rule{width:30px;height:1px;background:#C8902C;margin:24px 0 18px}
+.sa{font-family:Tiro,serif;font-size:18px;line-height:1.6;color:rgba(255,255,255,.86);white-space:pre-line}
+.ref{font-family:Tiro,serif;font-style:italic;color:rgba(255,255,255,.7);margin-top:8px;font-size:16px}
+.means{margin-top:26px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:16px;line-height:1.55;color:rgba(255,255,255,.92)}
+.means span{display:block;font-weight:600;font-size:13px;color:#E2B25A;margin-bottom:6px}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.btn{background:#1D6560;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:999px}
+.btn:focus-visible,.logo:focus-visible{outline:2px solid #E2B25A;outline-offset:3px}
+.when{font-size:14px;color:rgba(255,255,255,.72)}
+.note{margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)}
+</style></head><body>
+<div class="art" role="img" aria-label="A painting of the Gita's world"></div>
+<main>
+<div class="top"><a class="logo" href="/"><b>गी</b>Gita Gen</a></div>
+${who ? `<p class="who">${esc(who)}</p>` : ''}
+<h1>${esc(verse.en)}</h1>
+<div class="rule"></div>
+${verse.sa ? `<p class="sa" lang="sa">${esc(verse.sa.replace(/[ ]*[।॥]+/g, '').trim())}</p>` : ''}
+<p class="ref">Bhagavad Gita ${id} · Chapter ${ch}${verse.title ? `, ${esc(verse.title)}` : ''}</p>
+<div class="means"><span>What it means</span>${esc(verse.means)}</div>
+<div class="cta"><a class="btn" href="/#join">Read the Gita in plain English</a><span class="when">Coming to iPhone in early 2027</span></div>
+<p class="note">Plain English by Gita Gen. A draft under scholar review.</p>
+</main></body></html>`;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -174,6 +244,11 @@ export default {
       return new Response('Method not allowed', { status: 405 });
     }
 
+    const vp = /^\/v\/(\d{1,2})-(\d{1,2})\/?$/.exec(url.pathname);
+    if (vp && (request.method === 'GET' || request.method === 'HEAD')) {
+      const page = await versePage(env, Number(vp[1]), Number(vp[2])).catch(() => null);
+      if (page) return page;
+    }
     const up = UPLOAD_RE.exec(url.pathname);
     if (up) {
       if (request.method !== 'PUT' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
