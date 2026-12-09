@@ -131,7 +131,7 @@ async function ask(request, env) {
   for (const model of index.flash || []) {
     const r = await fetch(`${GEMINI}/${model}:generateContent`, {
       method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 600 } }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } }),
     });
     if (!r.ok) continue;
     const out = await r.json();
