@@ -109,8 +109,12 @@ async function ask(request, env) {
   const device = String(body.device || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64);
   if (!question || !device) return json({ error: 'bad request' }, 400);
   const day = new Date().toISOString().slice(0, 10);
-  if (!(await bump(`rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
-  if (!(await bump(`rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
+  // only: 'verses' is the fast first half of a question: the closest verses in about a second, so the
+  // app can show them while the full answer is written. It has its own, looser limit.
+  const versesOnly = body.only === 'verses';
+  if (versesOnly && !(await bump(`rlv:${device}:${day}`, ASK_DAILY_LIMIT * 4))) return json({ verses: [] });
+  if (!versesOnly && !(await bump(`rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
+  if (!versesOnly && !(await bump(`rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
 
   const [index, key] = await Promise.all([loadIndex(env), geminiKey(env)]);
   if (!index || !key) return json({ error: 'unavailable', message: 'Ask the Gita is being set up. Please try again soon.' }, 503);
@@ -125,6 +129,8 @@ async function ask(request, env) {
   if (!er.ok) return json({ error: 'unavailable', message: 'Ask the Gita couldn’t answer just now. Please try again.' }, 502);
   const q = (await er.json()).embedding.values;
   const top = index.verses.map((v) => ({ v, s: cosine(q, v.e) })).sort((a, b) => b.s - a.s).slice(0, 7).map((x) => x.v);
+
+  if (versesOnly) return json({ verses: top.slice(0, 3).map((v) => v.id) });
 
   const context = top.map((v) => `[${v.id}] (${v.speaker || 'Narrator'}) ${v.en}\nWhat it means: ${v.means}`).join('\n\n');
   const contents = [
