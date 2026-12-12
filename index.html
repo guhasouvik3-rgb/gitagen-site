@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:clamp(34px,4.4vw,54px);line-height:1.1}
 .sub{font-size:clamp(18px,1.6vw,20px);color:var(--ink2);max-width:36em;text-wrap:pretty}
+.sub.fm{font-size:16px;margin-top:10px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,#237A73,var(--peacock) 55%,#17524E);color:#fff;font-family:var(--serif);font-size:20px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -10px rgba(29,101,96,.7);transition:filter .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -530,7 +531,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <details><summary>Is Ask the Gita a chatbot?</summary><p>It uses AI to write each answer, but only from the Gita’s verses in our plain English, and it links every verse it uses so you can check it. It won’t pretend to be Krishna, won’t give medical, legal or money advice, and shows helplines first if someone is struggling.</p></details>
    <details><summary>Can I listen instead of reading?</summary><p>Yes. Every verse and its meaning is read aloud in a warm, calm voice. Choose a female or male narrator in your profile.</p></details>
    <details><summary>Is it good for kids?</summary><p>Yes. Each chapter has a gentle picture-book comic, and the plain English is written so a 12-year-old can follow it. The Family plan covers up to six people.</p></details>
-   <details><summary>When can I get it?</summary><p>Gita Gen is coming to iPhone in early 2027, with Android after that. Join the waitlist and we’ll email you the day it’s ready.</p></details>
+   <details><summary>When can I get it?</summary><p>Gita Gen is coming to iPhone in early 2027, with Android after that. Join the waitlist and we’ll email you the day it’s ready, with a founding member price of $29.99 for your first year.</p></details>
   </div>
  </div>
 </section>
@@ -540,7 +541,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  <div class="join-copy" id="box">
   <p class="sk" lang="sa">उद्धरेदात्मनात्मानं</p>
   <h2 id="join-h">Be one of the first to read&nbsp;it.</h2>
-  <p class="sub">Join the waitlist and we’ll email you when Gita Gen is ready. Nothing else.</p>
+  <p class="sub">Join the waitlist and we’ll email you when Gita Gen is ready.</p>
+  <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>$29.99 for their first year</b> (then $39.99 a year). We email your code on launch day. The offer ends 30 days after launch.</p>
   <form class="f" id="f" novalidate>
    <label class="sr" for="email">Email address</label>
    <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -667,21 +669,22 @@ f.addEventListener('submit', async e => { e.preventDefault();
  if (btn.disabled) return;
  btn.style.minWidth = btn.offsetWidth + 'px'; btn.disabled = true;
  btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">Joining</span>'; msg.textContent = 'Joining…';
- try { if (!await insert('waitlist', {email, utm_source:qp.get('utm_source'), utm_medium:qp.get('utm_medium'), utm_campaign:qp.get('utm_campaign'), utm_content:qp.get('utm_content')})) throw 0;
+ try { if (!await insert('waitlist', {email, utm_source:qp.get('utm_source'), utm_medium:qp.get('utm_medium'), utm_campaign:qp.get('utm_campaign'), utm_content:qp.get('utm_content'), referrer:(document.referrer && !document.referrer.includes('gitagen.com')) ? document.referrer.slice(0,200) : null})) throw 0;
   btn.innerHTML = '<svg class="ok" viewBox="0 0 20 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Joined';
   msg.textContent = 'You’re on the list.'; navigator.vibrate && navigator.vibrate(20);
   setTimeout(survey, reduce ? 300 : 900); }
  catch { btn.disabled = false; btn.textContent = 'Join the waitlist'; msg.textContent = 'That didn’t go through. Check your connection and try again.'; } });
-const Q = [['gen','Which sounds most like you?',[['2nd','I grew up here, my parents moved'],['1st','I moved here myself'],['3rd','My grandparents moved'],['curious','Not Hindu, just curious']]],
+const Q = [['heard','Where did you find us?',[['tiktok','TikTok'],['instagram','Instagram'],['friend','A friend or family'],['search','Google or App Store'],['other','Somewhere else']]],
+ ['gen','Which sounds most like you?',[['2nd','I grew up here, my parents moved'],['1st','I moved here myself'],['3rd','My grandparents moved'],['curious','Not Hindu, just curious']]],
  ['language','Stories in which language?',[['en','English'],['hi','Hindi'],['gu','Gujarati'],['pa','Punjabi'],['ta','Tamil'],['te','Telugu'],['bn','Bengali'],['mr','Marathi']]],
  ['price','If the full app cost this, what would you pick?',[['free','Free version only'],['monthly_7.99','$7.99 a month'],['yearly_39.99','$39.99 a year'],['family_59.99','$59.99 a year for the family'],['unsure','Not sure yet']]]];
 const ans = {};
 function survey(){
  const box = $('#box');
- box.innerHTML = `<div class="survey"><h3>You’re on the list.</h3><p class="sub" style="font-size:17px;margin-top:8px">Three quick taps help us build it for you.</p>${Q.map(q => `<div class="q"><p>${esc(q[1])}</p><div class="opts" data-k="${q[0]}">${q[2].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="false">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}<div class="row"><button class="go" type="button" id="go">Send answers</button><button class="skip" type="button" id="skip">Skip</button></div></div>`;
+ box.innerHTML = `<div class="survey"><h3>You’re on the list.</h3><p class="sub" style="font-size:17px;margin-top:8px">Four quick taps help us build it for you.</p>${Q.map(q => `<div class="q"><p>${esc(q[1])}</p><div class="opts" data-k="${q[0]}">${q[2].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="false">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}<div class="row"><button class="go" type="button" id="go">Send answers</button><button class="skip" type="button" id="skip">Skip</button></div></div>`;
  box.querySelectorAll('.opts').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); ans[g.dataset.k] = b.dataset.v; }));
  const end = t => { box.innerHTML = `<div class="survey"><h3>Thank you.</h3><p class="sub" style="font-size:17px;margin-top:8px">${t}</p></div>`; };
- $('#go').onclick = async () => { const g = $('#go'); g.disabled = true; g.textContent = 'Sending…'; try { await insert('waitlist_survey', {email, generation:ans.gen||null, language:ans.language||null, price_choice:ans.price||null}); } catch {} end('We’ll email you when Gita Gen is ready. Know someone who never got to read the Gita either? Send them gitagen.com.'); };
+ $('#go').onclick = async () => { const g = $('#go'); g.disabled = true; g.textContent = 'Sending…'; try { await insert('waitlist_survey', {email, heard_from:ans.heard||null, generation:ans.gen||null, language:ans.language||null, price_choice:ans.price||null}); } catch {} end('We’ll email you when Gita Gen is ready. Know someone who never got to read the Gita either? Send them gitagen.com.'); };
  $('#skip').onclick = () => end('We’ll email you when Gita Gen is ready.');
  $('#go').focus();
 }
