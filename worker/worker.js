@@ -166,15 +166,22 @@ async function askCore(body, env) {
     { role: 'user', parts: [{ text: `Verses you may use:\n\n${context}\n\n${name ? `The person's first name is ${name}; you may use it once, naturally, or not at all.\n\n` : ''}Question: ${question}` }] },
   ];
   let answer = '';
+  let usedModel = '';
   const models = v2 ? [...ASK_MODELS_V2.filter((m) => (index.flash || []).includes(m)), ...(index.flash || []).filter((m) => !ASK_MODELS_V2.includes(m))] : (index.flash || []);
   for (const model of models) {
     const r = await fetch(`${GEMINI}/${model}:generateContent`, {
       method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: v2 ? ASK_SYSTEM_V2 : ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: v2 ? ASK_SYSTEM_V2 : ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: v2 ? 8192 : 2048 } }),
     });
     if (!r.ok) continue;
     const out = await r.json();
-    answer = (out.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
+    const cand = out.candidates?.[0];
+    const text = (cand?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('').trim();
+    // v2: newer models spend part of the output budget on hidden thinking, which can cut an answer off
+    // mid-sentence. Only accept an answer the model actually finished; otherwise try the next model.
+    if (v2 && cand?.finishReason && cand.finishReason !== 'STOP') continue;
+    answer = text;
+    usedModel = model;
     if (answer) break;
   }
   if (!answer) return json({ error: 'unavailable', message: 'Ask the Gita couldn’t answer just now. Please try again.' }, 502);
@@ -191,7 +198,7 @@ async function askCore(body, env) {
       return ids.length ? `[${ids.join(', ')}]` : '';
     }).replace(/[ \t]+([.,;:!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').trim();
     const ok = [...new Set([...clean.matchAll(/\[([\d.,\s]+)\]/g)].flatMap((m) => m[1].split(',').map((x) => x.trim())))].filter((id) => allowed.has(id));
-    return json({ answer: clean, verses: ok.length ? ok : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null, match, v: 2 });
+    return json({ answer: clean, verses: ok.length ? ok : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null, match, model: usedModel.replace('models/', ''), v: 2 });
   }
   return json({ answer, verses: cited.length ? cited : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null });
 }
