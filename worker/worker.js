@@ -1,4 +1,6 @@
 const SHA = '024da9f491b4054acc3318b15462d1399776120b';
+const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
+const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
 const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8' };
 const PAGES = { '/': '/index.html', '/privacy': '/privacy.html' };
@@ -296,6 +298,25 @@ export default {
       const token = await env.PRIVATE.get('ask:preview');
       if (!token || url.searchParams.get('k') !== token) return new Response('Not found', { status: 404 });
       return askCore({ question: url.searchParams.get('q') || '', device: 'preview', v: 2, name: url.searchParams.get('name') || '' }, env);
+    }
+    // App analytics: anonymous install id + event names only (see docs/product/analytics-events.md in the app repo).
+    if (url.pathname === '/api/e') {
+      if (request.method !== 'POST') return new Response('POST only', { status: 405 });
+      const raw = await request.text();
+      if (raw.length > 32000) return new Response('too large', { status: 413 });
+      let events;
+      try { events = JSON.parse(raw).events; } catch { return new Response('bad json', { status: 400 }); }
+      if (!Array.isArray(events) || !events.length) return new Response(null, { status: 204 });
+      const clean = events.slice(0, 50).map((e) => {
+        const t = Date.parse(e && e.ts);
+        return { ...e, ts: Number.isFinite(t) ? new Date(t).toISOString() : undefined };
+      });
+      const r = await fetch(EVENTS_RPC, {
+        method: 'POST',
+        headers: { apikey: EVENTS_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ batch: clean, country: (request.cf && request.cf.country) || null }),
+      });
+      return new Response(null, { status: r.ok ? 204 : 502 });
     }
     if (url.pathname === '/api/ask') {
       if (request.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type' } });
