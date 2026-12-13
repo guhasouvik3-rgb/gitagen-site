@@ -80,6 +80,26 @@ Rules:
 - If the person mentions wanting to die, self-harm or abuse, respond with care first and tell them to contact a crisis line or emergency services now; keep any Gita thought to one gentle line.
 - Respect every tradition and interpretation; where scholars differ, say so briefly.`;
 
+// Ask v2 (13 Dec 2026): a shorter, shaped answer with one thing to do today. Used when the app sends v: 2,
+// so builds already on phones keep v1 until the new build ships.
+const ASK_SYSTEM_V2 = `You are "Ask the Gita", a feature of the Gita Gen app. You help people bring the Bhagavad Gita to what they are going through.
+Safety and truth:
+- Use ONLY the verses provided below. Cite each verse you draw on inline like [2.47]. Never invent a verse, a reference or a quote. If you quote, quote only the verse text given below, word for word; otherwise describe it in your own words.
+- You are not Krishna and never speak as Krishna or as God. Say "Krishna tells Arjuna..." or "The Gita says...".
+- If the question is not about the Gita, life, feelings, choices, duty, faith or how to live, reply in one sentence that you can only talk about the Gita, and suggest a related question.
+- If none of the verses below really speaks to the question, say so honestly in one sentence and offer the closest idea, cited.
+- Never give medical, legal or financial advice; say gently that a professional should help with that part. Never promise outcomes.
+- If the person mentions wanting to die, self-harm or abuse, respond with care first and tell them to contact a crisis line or emergency services now; keep any Gita thought to one gentle line and skip "Today:".
+- Respect every tradition and interpretation; where scholars differ, say so briefly.
+Shape (70 to 120 words, short paragraphs, everyday English a 14-year-old understands, no lists, no headings, no Sanskrit unless asked, never start with "Great question" or similar):
+1. One sentence showing you understood their situation, in their own words.
+2. What the Gita says that speaks to it, with citations.
+3. What that means for them, plainly. Don't repeat the same idea twice.
+4. A final line that starts with "Today:" and gives one small, concrete thing they can do today.
+Optionally, before "Today:", one gentle question for them to sit with, only if it truly helps.`;
+// Named models first (a moving "latest" alias can change behaviour without notice), then whatever the index lists.
+const ASK_MODELS_V2 = ['models/gemini-3.8-flash', 'models/gemini-2.5-flash'];
+
 async function geminiKey(env) { return env.PRIVATE.get('ask:key'); }
 async function loadIndex(env) {
   if (!INDEX) INDEX = await env.PRIVATE.get('ask:index', { type: 'json' });
@@ -105,6 +125,12 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 async function ask(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+  return askCore(body, env);
+}
+
+async function askCore(body, env) {
+  const v2 = body.v === 2;
+  const name = v2 ? String(body.name || '').replace(/[^\p{L}\p{M} '-]/gu, '').trim().slice(0, 30) : '';
   const question = String(body.question || '').trim().slice(0, 600);
   const device = String(body.device || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64);
   if (!question || !device) return json({ error: 'bad request' }, 400);
@@ -128,20 +154,23 @@ async function ask(request, env) {
   });
   if (!er.ok) return json({ error: 'unavailable', message: 'Ask the Gita couldn’t answer just now. Please try again.' }, 502);
   const q = (await er.json()).embedding.values;
-  const top = index.verses.map((v) => ({ v, s: cosine(q, v.e) })).sort((a, b) => b.s - a.s).slice(0, 7).map((x) => x.v);
+  const ranked = index.verses.map((v) => ({ v, s: cosine(q, v.e) })).sort((a, b) => b.s - a.s).slice(0, 7);
+  const top = ranked.map((x) => x.v);
+  const match = Math.round((ranked[0]?.s || 0) * 1000) / 1000;
 
   if (versesOnly) return json({ verses: top.slice(0, 3).map((v) => v.id) });
 
   const context = top.map((v) => `[${v.id}] (${v.speaker || 'Narrator'}) ${v.en}\nWhat it means: ${v.means}`).join('\n\n');
   const contents = [
     ...history.map((m) => ({ role: m.role, parts: [{ text: m.text }] })),
-    { role: 'user', parts: [{ text: `Verses you may use:\n\n${context}\n\nQuestion: ${question}` }] },
+    { role: 'user', parts: [{ text: `Verses you may use:\n\n${context}\n\n${name ? `The person's first name is ${name}; you may use it once, naturally, or not at all.\n\n` : ''}Question: ${question}` }] },
   ];
   let answer = '';
-  for (const model of index.flash || []) {
+  const models = v2 ? [...ASK_MODELS_V2.filter((m) => (index.flash || []).includes(m)), ...(index.flash || []).filter((m) => !ASK_MODELS_V2.includes(m))] : (index.flash || []);
+  for (const model of models) {
     const r = await fetch(`${GEMINI}/${model}:generateContent`, {
       method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: v2 ? ASK_SYSTEM_V2 : ASK_SYSTEM }] }, contents, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } }),
     });
     if (!r.ok) continue;
     const out = await r.json();
@@ -153,6 +182,17 @@ async function ask(request, env) {
   const known = new Set(index.verses.map((v) => v.id));
   const cited = [...new Set([...answer.matchAll(/\[(\d{1,2}\.\d{1,2})\]/g)].map((m) => m[1]))].filter((id) => known.has(id));
   const crisis = CRISIS_RE.test(question);
+  if (v2) {
+    // v2: a citation must point at one of the verses the answer was actually written from. Any other
+    // reference is dropped from the text, so the app never links a verse the answer didn't use.
+    const allowed = new Set(top.map((v) => v.id));
+    const clean = answer.replace(/\[([\d.,\s]+)\]/g, (_, inner) => {
+      const ids = inner.split(',').map((x) => x.trim()).filter((id) => allowed.has(id));
+      return ids.length ? `[${ids.join(', ')}]` : '';
+    }).replace(/[ \t]+([.,;:!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').trim();
+    const ok = [...new Set([...clean.matchAll(/\[([\d.,\s]+)\]/g)].flatMap((m) => m[1].split(',').map((x) => x.trim())))].filter((id) => allowed.has(id));
+    return json({ answer: clean, verses: ok.length ? ok : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null, match, v: 2 });
+  }
   return json({ answer, verses: cited.length ? cited : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null });
 }
 
@@ -243,6 +283,12 @@ export default {
       if (adm[1] === 'index') { JSON.parse(text); INDEX = null; }
       await env.PRIVATE.put(`ask:${adm[1]}`, text);
       return new Response('Saved', { status: 201 });
+    }
+    // Private preview of Ask v2 for the founder and Claude: GET /api/ask-preview?q=...&k=<token in PRIVATE ask:preview>.
+    if (url.pathname === '/api/ask-preview' && request.method === 'GET') {
+      const token = await env.PRIVATE.get('ask:preview');
+      if (!token || url.searchParams.get('k') !== token) return new Response('Not found', { status: 404 });
+      return askCore({ question: url.searchParams.get('q') || '', device: 'preview', v: 2, name: url.searchParams.get('name') || '' }, env);
     }
     if (url.pathname === '/api/ask') {
       if (request.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type' } });
