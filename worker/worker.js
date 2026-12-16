@@ -8,8 +8,8 @@ const PAGES = { '/': '/index.html', '/privacy': '/privacy.html' };
 // Verse narration lives in Workers KV (binding AUDIO), keyed "<voice>/<verse>.m4a".
 // Only the gitagen-app repo's own GitHub Actions can upload: each upload carries a GitHub OIDC token,
 // which is checked against GitHub's public keys, so there is no shared secret to leak.
-const AUDIO_RE = /^\/audio\/([a-z]+)\/(\d{1,2}\.\d{1,2})\.m4a$/;
-const UPLOAD_RE = /^\/audio-upload\/([a-z]+)\/(\d{1,2}\.\d{1,2})\.m4a$/;
+const AUDIO_RE = /^\/audio\/([a-z][a-z-]{0,30})\/(\d{1,2}\.\d{1,2}|sk-[a-z]+-\d{3})\.m4a$/;
+const UPLOAD_RE = /^\/audio-upload\/([a-z][a-z-]{0,30})\/(\d{1,2}\.\d{1,2}|sk-[a-z]+-\d{3})\.m4a$/;
 const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 const OIDC_AUDIENCE = 'gitagen-audio';
 const OIDC_REPO = 'guhasouvik3-rgb/gitagen-app';
