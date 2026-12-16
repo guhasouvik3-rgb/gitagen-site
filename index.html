@@ -335,6 +335,43 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.player .fr img{animation:none!important}.mood-card img{transition:opacity .3s}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style>
+/* Sankalpa (16 Dec 2026) */
+.sankalpa{padding:clamp(80px,10vw,140px) 0;background:var(--paper)}
+.sk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}
+.sk-grid .kick{font-family:var(--serif);color:var(--gold);font-size:18px;margin-bottom:14px}
+.sk-grid ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;color:var(--ink2);font-size:17px}
+.sk-grid li{display:flex;gap:12px;align-items:flex-start}
+.sk-grid li::before{content:"";flex:none;width:8px;height:8px;margin-top:10px;border-radius:50%;background:var(--haldi)}
+.sk-grid .note{margin-top:22px;font-size:15px;color:var(--ink3);max-width:34em}
+.sk-card{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--night);box-shadow:0 30px 70px -36px rgba(22,28,51,.55)}
+.sk-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sk-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,22,.05) 25%,rgba(10,12,22,.82) 100%)}
+.sk-card .v{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,3vw,34px);color:#fff}
+.sk-card .t{font-family:var(--sans);font-size:12px;letter-spacing:.16em;color:var(--gold-l)}
+.sk-card .e{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.3;margin-top:10px;text-wrap:pretty}
+.sk-card .r{font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(255,255,255,.75);margin-top:12px}
+.sk-card .c{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:15px}
+@media (max-width:860px){.sk-grid{grid-template-columns:1fr}}
+.cta .btn.ghost{background:transparent;color:var(--peacock-d);box-shadow:inset 0 0 0 1.5px var(--peacock)}
+.join .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.beta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:26px 0 8px}
+.beta-row small{font-size:14px;color:rgba(255,255,255,.6)}
+.or{margin:22px 0 10px;font-size:15px;color:rgba(255,255,255,.6)}
+.soc{display:flex;gap:14px;align-items:center}
+.soc a{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.08);transition:background .2s}
+.soc a:hover{background:rgba(255,255,255,.18)}
+.soc svg{width:17px;height:17px;fill:currentColor}
+.hero .soc{margin-top:26px}
+.hero .soc a{background:var(--paper2);color:var(--ink2)}
+.hero .soc a:hover{background:var(--line);color:var(--ink)}
+</style>
+<script>
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-ph]'); if (!a) return; try { posthog.capture(a.dataset.ph, { place: a.dataset.place || null, to: a.dataset.to || null }); } catch {} });
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset get_distinct_id set_config opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Anonymous site analytics: no cookies or local storage (persistence: memory), no session recording, no emails ever sent.
+posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'identified_only',disable_session_recording:true,capture_pageleave:true,mask_all_text:false,mask_all_element_attributes:false});
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sbi" viewBox="0 0 68 13"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.6" y="6" width="3" height="6" rx=".8"/><rect x="9.2" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.8" y="1" width="3" height="11" rx=".8"/><circle cx="29.5" cy="10.3" r="1.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M22.6 4.9a9.8 9.8 0 0 1 13.8 0"/><path d="M25.3 7.6a5.9 5.9 0 0 1 8.4 0"/></g><rect x="41.5" y=".5" width="23.5" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="43.5" y="2.5" width="17" height="8" rx="2.2" fill="currentColor"/><rect x="66" y="4.5" width="1.7" height="4" rx=".85" fill="currentColor" fill-opacity=".45"/></symbol></svg>
@@ -345,7 +382,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <nav class="nav-links" aria-label="Page">
    <a href="#inside">The app</a><a href="#ask">Ask the Gita</a><a href="#comics">Comics</a><a href="#stories">Stories</a><a href="#pricing">Pricing</a>
   </nav>
-  <a class="btn sm" href="#join">Join the waitlist</a>
+  <a class="btn sm" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener" data-ph="beta_click" data-place="nav">Try the beta</a>
  </div>
 </header>
 
@@ -358,9 +395,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <h1>Do your work.<br>Let go of how<br>it turns out.</h1>
   <p class="lede"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
   <div class="cta">
-   <a class="btn" href="#join">Join the waitlist</a>
-   <span class="when">Coming to iPhone in early 2027</span>
+   <a class="btn" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener" data-ph="beta_click" data-place="hero">Try it free on iPhone</a>
+   <a class="btn ghost" href="#join" data-ph="waitlist_click" data-place="hero">Join the waitlist</a>
   </div>
+  <p class="when" style="margin-top:14px">In beta on iPhone now, through Apple’s TestFlight · App Store in March 2027 · Android after that</p>
+  <div class="soc"><a href="https://www.instagram.com/gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on Instagram" data-ph="social_click" data-to="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on TikTok" data-ph="social_click" data-to="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on YouTube" data-ph="social_click" data-to="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597406404762" rel="me noopener" target="_blank" aria-label="Gita Gen on Facebook" data-ph="social_click" data-to="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
  </div>
  <figure class="hero-art">
   <video id="hv" muted playsinline preload="auto" poster="/img/hero-chariot.webp" width="1080" height="1920" aria-label="Krishna drives Arjuna's chariot across the battlefield of Kurukshetra at sunrise"><source src="/img/hero-chariot.mp4" type="video/mp4"></video>
@@ -371,6 +410,30 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section class="band" aria-label="Seven verses a day">
  <img src="/img/dusk-wide.webp" alt="" width="2172" height="724" loading="lazy">
  <div class="wrap"><p class="rv">Seven verses a day. About five minutes. Then today’s reading is done.</p></div>
+</section>
+<section class="sankalpa" id="sankalpa" aria-labelledby="sk-h">
+ <div class="wrap sk-grid">
+  <div class="rv">
+   <p class="kick" lang="sa">संकल्प · Today’s Sankalpa</p>
+   <h2 id="sk-h">Start each day with one&nbsp;intention.</h2>
+   <p class="sub" style="margin-top:18px">Every morning, one short intention drawn from a real verse, set over a painting. Read it, carry it with three slow breaths, and keep it in view all day.</p>
+   <ul>
+    <li>108 intentions for peace, courage, letting go, gratitude, faith and more</li>
+    <li>On your Home Screen and Lock Screen as a painted widget</li>
+    <li>One small thing to do today, and the verse it comes from</li>
+   </ul>
+   <p class="note">Each intention is a modern reflection on its verse, in our own words. We never present it as Krishna’s words.</p>
+  </div>
+  <figure class="sk-card rv">
+   <img src="/img/sankalpa-himalayas.webp" alt="Snow-covered Himalayan peaks at sunrise above a quiet valley" width="2048" height="3072" loading="lazy">
+   <figcaption class="v">
+    <p class="t">TODAY’S SANKALPA</p>
+    <p class="e">Each time my mind wanders, I bring it back, gently, without scolding myself.</p>
+    <p class="r">Inspired by Bhagavad Gita 6.26</p>
+    <span class="c">🪔 Carry this today</span>
+   </figcaption>
+  </figure>
+ </div>
 </section>
 
 <section class="inside" id="inside" aria-labelledby="inside-h">
@@ -539,7 +602,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
    <details><summary>Is Ask the Gita a chatbot?</summary><p>It uses AI to write each answer, but only from the Gita’s verses in our plain English, and it links every verse it uses so you can check it. It won’t pretend to be Krishna, won’t give medical, legal or money advice, and shows helplines first if someone is struggling.</p></details>
    <details><summary>Can I listen instead of reading?</summary><p>Yes. Every verse and its meaning is read aloud in a warm, calm voice. Choose a female or male narrator in your profile.</p></details>
    <details><summary>Is it good for kids?</summary><p>Yes. Each chapter has a gentle picture-book comic, and the plain English is written so a 12-year-old can follow it. The Family plan covers up to six people.</p></details>
-   <details><summary>When can I get it?</summary><p>Gita Gen is coming to iPhone in early 2027, with Android after that. Join the waitlist and we’ll email you the day it’s ready, with a founding member price of $29.99 for your first year.</p></details>
+   <details><summary>When can I get it?</summary><p>You can try it on iPhone today: <a href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener" data-ph="beta_click" data-place="faq">join the free beta</a> through Apple’s TestFlight app. It launches on the App Store in March 2027. Join the waitlist and we’ll email you on launch day, with a founding member price of $29.99 for your first year.</p></details>
+   <details><summary>Is there an Android version?</summary><p>It’s coming. We’re building it now and it follows the iPhone launch. Join the waitlist and we’ll tell you when it’s ready.</p></details>
+   <details><summary>Is the beta free?</summary><p>Yes. Nothing is charged during the beta, even if you tap Subscribe. When Gita Gen launches, you download it from the App Store, and beta testers get the founding member price.</p></details>
   </div>
  </div>
 </section>
@@ -549,7 +614,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  <div class="join-copy" id="box">
   <p class="sk" lang="sa">उद्धरेदात्मनात्मानं</p>
   <h2 id="join-h">Be one of the first to read&nbsp;it.</h2>
-  <p class="sub">Join the waitlist and we’ll email you when Gita Gen is ready.</p>
+  <p class="sub">Try the free beta on your iPhone today, or join the waitlist and we’ll email you on launch day.</p>
+  <div class="beta-row"><a class="btn gold" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener" data-ph="beta_click" data-place="join">Try the beta on iPhone</a><small>Free. Opens Apple’s TestFlight.</small></div>
+  <p class="or">Or join the waitlist and get it at launch:</p>
   <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>$29.99 for their first year</b> (then $39.99 a year). We email your code on launch day. The offer ends 30 days after launch.</p>
   <form class="f" id="f" novalidate>
    <label class="sr" for="email">Email address</label>
@@ -564,8 +631,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <footer>
  <div class="wrap">
   <span class="brand"><i aria-hidden="true">गी</i>Gita Gen</span>
-  <a href="https://www.instagram.com/gitagenapp" rel="me noopener" target="_blank">Instagram</a>
-  <a href="https://www.tiktok.com/@gitagenapp" rel="me noopener" target="_blank">TikTok</a>
+  <div class="soc"><a href="https://www.instagram.com/gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on Instagram" data-ph="social_click" data-to="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on TikTok" data-ph="social_click" data-to="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@gitagenapp" rel="me noopener" target="_blank" aria-label="Gita Gen on YouTube" data-ph="social_click" data-to="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597406404762" rel="me noopener" target="_blank" aria-label="Gita Gen on Facebook" data-ph="social_click" data-to="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div>
   <a href="mailto:hello@gitagen.com">hello@gitagen.com</a>
   <a href="/privacy">Privacy</a>
   <span>© 2026 Gita Gen</span>
@@ -679,7 +745,7 @@ f.addEventListener('submit', async e => { e.preventDefault();
  btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">Joining</span>'; msg.textContent = 'Joining…';
  try { if (!await insert('waitlist', {email, utm_source:qp.get('utm_source'), utm_medium:qp.get('utm_medium'), utm_campaign:qp.get('utm_campaign'), utm_content:qp.get('utm_content'), referrer:(document.referrer && !document.referrer.includes('gitagen.com')) ? document.referrer.slice(0,200) : null})) throw 0;
   btn.innerHTML = '<svg class="ok" viewBox="0 0 20 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Joined';
-  msg.textContent = 'You’re on the list.'; navigator.vibrate && navigator.vibrate(20);
+  msg.textContent = 'You’re on the list.'; try { posthog.capture('waitlist_joined'); } catch {} navigator.vibrate && navigator.vibrate(20);
   setTimeout(survey, reduce ? 300 : 900); }
  catch { btn.disabled = false; btn.textContent = 'Join the waitlist'; msg.textContent = 'That didn’t go through. Check your connection and try again.'; } });
 const Q = [['heard','Where did you find us?',[['tiktok','TikTok'],['instagram','Instagram'],['friend','A friend or family'],['search','Google or App Store'],['other','Somewhere else']]],
