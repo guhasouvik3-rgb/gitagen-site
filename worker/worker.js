@@ -359,7 +359,7 @@ export default {
     const au = AUDIO_RE.exec(url.pathname);
     if (au && (request.method === 'GET' || request.method === 'HEAD')) return serveAudio(request, env, `${au[1]}/${au[2]}.m4a`);
 
-    const L = { i1:['instagram','acct1'], i2:['instagram','acct2'], i3:['instagram','acct3'], i4:['instagram','acct4'], t1:['tiktok','acct1'], t2:['tiktok','acct2'], t3:['tiktok','acct3'], t4:['tiktok','acct4'] };
+    const L = { i1:['instagram','acct1'], i2:['instagram','acct2'], i3:['instagram','acct3'], i4:['instagram','acct4'], t1:['tiktok','acct1'], t2:['tiktok','acct2'], t3:['tiktok','acct3'], t4:['tiktok','acct4'], f1:['facebook','page'], f2:['facebook','post'], y1:['youtube','channel'], y2:['youtube','shorts'] };
     const k = url.pathname.replace(/^\/|\/$/g, '').toLowerCase();
     if (L[k]) return Response.redirect('https://gitagen.com/?utm_source=' + L[k][0] + '&utm_medium=social&utm_campaign=' + L[k][1], 302);
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\nDisallow: /audio/\nDisallow: /audio-upload/\nDisallow: /api/\n', { headers: { 'content-type': 'text/plain' } });
