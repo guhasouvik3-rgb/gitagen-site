@@ -301,6 +301,13 @@ export default {
       if (!token || url.searchParams.get('k') !== token) return new Response('Not found', { status: 404 });
       return askCore({ question: url.searchParams.get('q') || '', device: 'preview', v: 2, name: url.searchParams.get('name') || '' }, env);
     }
+    // Server switches for the app: GET /api/flags → JSON object from PRIVATE app:flags (e.g. {"sessions":false}).
+    // Missing key or bad JSON → {} and the app keeps every feature on.
+    if (url.pathname === '/api/flags' && request.method === 'GET') {
+      let flags = {};
+      try { const f = await env.PRIVATE.get('app:flags', { type: 'json' }); if (f && typeof f === 'object' && !Array.isArray(f)) flags = f; } catch {}
+      return new Response(JSON.stringify(flags), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
+    }
     // App analytics: anonymous install id + event names only (see docs/product/analytics-events.md in the app repo).
     if (url.pathname === '/api/e') {
       if (request.method !== 'POST') return new Response('POST only', { status: 405 });
