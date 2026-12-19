@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0D1230">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1230'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23EBC57A' font-family='serif'%3E%E0%A4%97%E0%A5%80%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="image" href="/img/hero-chariot.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/app-today.webp" fetchpriority="high">
 <style>
 
 @font-face{font-family:Tiro;font-style:normal;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
@@ -83,32 +83,65 @@ h2{font-size:clamp(36px,4.6vw,60px);line-height:1.06}
 .nav .btn{margin-left:auto}
 @media (max-width:980px){.nav-links{display:none}}
 
-/* hero: the painting, and the verse written across the sky */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 58%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
- linear-gradient(90deg,rgba(9,12,34,.92) 0%,rgba(9,12,34,.72) 34%,rgba(9,12,34,.1) 66%,rgba(9,12,34,0) 100%),
- linear-gradient(0deg,rgba(9,12,34,.95) 0%,rgba(9,12,34,0) 38%),
- linear-gradient(180deg,rgba(9,12,34,.55) 0%,rgba(9,12,34,0) 18%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(56px,8vw,104px)}
-.verse{max-width:min(860px,64vw)}
-.verse .sa{display:block;font-family:var(--serif);color:var(--lamp);font-size:clamp(40px,5.4vw,92px);line-height:1.12;letter-spacing:0;text-shadow:0 0 60px rgba(235,197,122,.28)}
-.verse .tl{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.4vw,19px);color:var(--mist)}
-.hero h1{margin-top:clamp(28px,3.4vw,44px);font-size:clamp(32px,3.6vw,52px);line-height:1.1;color:var(--text);max-width:16em}
-.hero .lede{margin-top:20px;font-size:clamp(17px,1.45vw,20px);color:var(--dim);max-width:32em}
+/* hero: the app itself, on an iPhone, on a quiet night */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 72% 46%,#1E2758 0%,var(--night) 58%,var(--deep) 100%)}
+.hero::before{content:"";position:absolute;left:62%;top:50%;width:780px;height:780px;margin:-390px 0 0 -390px;border-radius:50%;background:radial-gradient(closest-side,rgba(235,197,122,.22),rgba(235,197,122,0));pointer-events:none;animation:breathe 7s ease-in-out infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(235,197,122,.35),transparent)}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:100svh;padding-top:104px;padding-bottom:56px}
+.hero .sa{font-family:var(--serif);color:var(--lamp);font-size:clamp(22px,2vw,28px);line-height:1.4}
+.hero .tl{margin-top:4px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--mist)}
+.hero h1{margin-top:28px;font-size:clamp(48px,5.8vw,88px);line-height:1.02;letter-spacing:-.025em;color:var(--text)}
+.hero .lede{margin-top:26px;font-size:clamp(17px,1.45vw,20px);color:var(--dim);max-width:31em}
 .hero .lede b{color:var(--text);font-weight:600}
-.hero .cta{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
-.hero .when{font-size:15px;color:var(--mist)}
-.hero figcaption{position:absolute;z-index:2;right:var(--pad);bottom:clamp(56px,8vw,104px);font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(255,255,255,.7);writing-mode:vertical-rl;transform:rotate(180deg)}
-@media (max-width:760px){
- .verse{max-width:none}
- .hero{min-height:auto;flex-direction:column;align-items:stretch;background:var(--night)}
- .hero video,.hero .poster{position:relative;height:min(118vw,620px);object-position:56% 62%}
- .hero::before{background:linear-gradient(0deg,var(--night) 0%,rgba(9,12,34,0) 42%),linear-gradient(180deg,rgba(9,12,34,.6) 0%,rgba(9,12,34,0) 22%);height:min(118vw,620px)}
- .hero .wrap{margin-top:calc(-1 * min(40vw,220px));padding-top:0;padding-bottom:64px}
- .hero figcaption{display:none}
- .hero .cta{flex-direction:column;align-items:stretch;gap:12px;text-align:center}
+.hero .cta{display:flex;align-items:center;gap:22px;margin-top:38px;flex-wrap:wrap}
+.hero .when{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mist)}
+.hero .when svg{width:16px;height:16px;fill:currentColor}
+.stage{position:relative;justify-self:center;width:min(100%,340px,calc((100svh - 250px) * .47));min-width:250px;perspective:1400px}
+.device{position:relative;border-radius:58px;padding:11px;background:linear-gradient(145deg,#3A3F55,#16192A 40%,#2B2F44 70%,#0B0D18);box-shadow:0 0 0 1.5px #555B74 inset,0 0 0 1px rgba(0,0,0,.6),0 80px 120px -50px rgba(0,0,0,.95),0 0 120px -40px rgba(235,197,122,.45);will-change:transform}
+.device .scr{position:relative;border-radius:47px;overflow:hidden;aspect-ratio:393/852;background:#0D1230;container-type:inline-size}
+.device .scr::after{content:"";position:absolute;z-index:6;left:50%;bottom:2.1cqw;width:34cqw;height:1.3cqw;margin-left:-17cqw;border-radius:1cqw;background:rgba(255,255,255,.8)}
+.device .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(14%) scale(1.02);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.device .shot.on{opacity:1;transform:none}
+.device .shot.out{opacity:0;transform:translateX(-10%) scale(.98)}
+.device .btn-side{position:absolute;right:-3px;top:27%;width:3px;height:13%;border-radius:0 3px 3px 0;background:#3A3F55}
+.device .btn-side.l{left:-3px;right:auto;top:20%;height:7%;border-radius:3px 0 0 3px}
+.device .btn-side.l2{left:-3px;right:auto;top:30%;height:11%;border-radius:3px 0 0 3px}
+.chip{position:absolute;z-index:2;border-radius:22px;background:rgba(21,28,66,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(235,197,122,.22) inset,0 30px 60px -30px rgba(0,0,0,.9);color:var(--text);animation:float 7s ease-in-out infinite}
+.chip.widget{left:-118px;top:16%;width:150px;height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:url(/img/m-night.webp) center/cover}
+.chip.widget::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,10,24,.92))}
+.chip.widget p{position:relative;font-family:var(--serif);font-size:16px;line-height:1.25}
+.chip.widget small{position:relative;font-size:12px;opacity:.8;margin-top:4px}
+.chip.streak{right:-104px;bottom:18%;padding:16px 18px;display:grid;grid-template-columns:repeat(7,10px);gap:8px 7px;animation-delay:-3.5s}
+.chip.streak b{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--lamp)}
+.chip.streak span{grid-column:1/-1;font-size:12px;color:var(--mist);margin-top:-6px}
+.chip.streak i{width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--lamp);box-shadow:0 0 8px rgba(235,197,122,.8)}
+.chip.streak i.off{background:rgba(255,255,255,.16);box-shadow:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tabs{display:flex;justify-content:center;gap:4px;margin-top:26px;width:max-content;max-width:92vw;position:relative;left:50%;transform:translateX(-50%);padding:5px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset;background:rgba(9,12,34,.4)}
+.tabs button{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mist);transition:color .25s,background .25s}
+.tabs button[aria-selected=true]{color:#1C1404;background:var(--lamp)}
+.tabs button:hover{color:var(--text)}.tabs button[aria-selected=true]:hover{color:#1C1404}
+.js .enter{opacity:0;transform:translateY(22px);animation:enter 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.js .stage.enter{transform:translateY(60px) rotateX(10deg) scale(.96);animation:rise 1.4s cubic-bezier(.16,.9,.2,1) .25s forwards}
+@keyframes enter{to{opacity:1;transform:none}}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (max-width:1100px){.chip.widget{left:-70px;width:128px;height:128px}.chip.streak{right:-60px}}
+@media (max-width:900px){
+ .hero-grid{grid-template-columns:1fr;text-align:center;padding-top:110px;padding-bottom:64px;gap:48px;min-height:auto}
+ .hero .lede{margin-left:auto;margin-right:auto}
+ .hero .cta{justify-content:center;flex-direction:column;gap:14px}
+ .hero::before{left:50%;top:auto;bottom:-120px;width:560px;height:560px;margin:0 0 0 -280px}
+ .stage{width:min(72vw,320px)}
+ .chip.widget{left:-18%;width:104px;height:104px;padding:10px;border-radius:18px}.chip.widget p{font-size:13px}
+ .chip.streak{right:-16%;padding:12px 14px;grid-template-columns:repeat(7,8px);gap:6px 5px}.chip.streak b{font-size:26px}.chip.streak i{width:7px;height:10px}
 }
+@media (prefers-reduced-motion:reduce){.hero::before,.chip{animation:none}.js .enter,.js .stage.enter{animation:none;opacity:1;transform:none}.device .shot{transition:opacity .3s}}
+
+/* scroll reveal for what comes after the hero */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 
 /* the five-minute line */
 .band{position:relative;height:clamp(300px,46vw,560px);overflow:hidden;display:flex;align-items:flex-end}
@@ -341,19 +374,38 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 </header>
 
 <main id="top">
-<figure class="hero">
- <video id="hv" muted playsinline preload="auto" poster="/img/hero-chariot.webp" width="1080" height="1920" aria-label="Krishna drives Arjuna's chariot across the battlefield of Kurukshetra at sunrise"><source src="/img/hero-chariot.mp4" type="video/mp4"></video>
- <div class="wrap">
-  <p class="verse"><span class="sa" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</span><span class="tl" lang="sa-Latn">karmaṇy evādhikāras te mā phaleṣu kadācana</span></p>
-  <h1>Do your work. Let go of how it turns&nbsp;out.</h1>
-  <p class="lede"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
-  <div class="cta">
-   <a class="btn" href="#join">Join the waitlist</a>
-   <span class="when">Coming to iPhone in early 2027</span>
+<section class="hero" aria-labelledby="hero-h">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <p class="sa enter" lang="sa" style="--d:.05s">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</p>
+   <p class="tl enter" lang="sa-Latn" style="--d:.12s">karmaṇy evādhikāras te mā phaleṣu kadācana</p>
+   <h1 id="hero-h" class="enter" style="--d:.2s">Do your work. Let go of how it turns&nbsp;out.</h1>
+   <p class="lede enter" style="--d:.32s"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
+   <div class="cta enter" style="--d:.44s">
+    <a class="btn" href="#join">Join the waitlist</a>
+    <span class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg>Coming to iPhone in early 2027</span>
+   </div>
+  </div>
+  <div class="stage enter" id="stage">
+   <div class="device" id="device">
+    <i class="btn-side" aria-hidden="true"></i><i class="btn-side l" aria-hidden="true"></i><i class="btn-side l2" aria-hidden="true"></i>
+    <div class="scr" id="dscr">
+     <div class="sb" aria-hidden="true"><span class="t">9:41</span><i class="di"></i><svg class="ic" viewBox="0 0 68 13"><use href="#sbi"/></svg></div>
+     <img class="shot on" src="/img/app-today.webp" alt="Gita Gen’s Today screen: ‘Good evening, Souvik’, today’s reading from Gita 2.11 to 2.15, and the button ‘Light today’s lamp’" width="786" height="1704" fetchpriority="high">
+     <img class="shot" src="/img/app-read.webp" alt="Verse 2.47 in plain English over a painting, with the Sanskrit underneath" width="786" height="1704">
+     <img class="shot" src="/img/app-ask.webp" alt="Ask the Gita answering a question about exam stress from verses 1.29, 2.47 and 2.71" width="786" height="1704">
+     <img class="shot" src="/img/app-sankalpa.webp" alt="Today’s Sankalpa: an intention inspired by Gita 6.26 over a painting of the Himalayas" width="786" height="1704">
+     <img class="shot" src="/img/app-comic.webp" alt="A comic panel: Arjuna sits with his bow on the chariot floor beside Krishna" width="786" height="1704">
+    </div>
+   </div>
+   <div class="chip widget" aria-hidden="true"><p>Let go of how it turns out.</p><small>Gita 2.47</small></div>
+   <div class="chip streak" aria-hidden="true"><b>12</b><span>days in a row</span><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+   <div class="tabs" role="tablist" aria-label="Screens in the app" id="tabs">
+    <button type="button" role="tab" aria-selected="true" data-i="0">Today</button><button type="button" role="tab" aria-selected="false" data-i="1">Read</button><button type="button" role="tab" aria-selected="false" data-i="2">Ask</button><button type="button" role="tab" aria-selected="false" data-i="3">Sankalpa</button><button type="button" role="tab" aria-selected="false" data-i="4">Comics</button>
+   </div>
   </div>
  </div>
- <figcaption>Krishna and Arjuna at Kurukshetra</figcaption>
-</figure>
+</section>
 
 <section class="band" aria-label="Seven verses a day">
  <img src="/img/dusk-wide.webp" alt="" width="2172" height="724" loading="lazy">
@@ -362,20 +414,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec inside" id="inside" aria-labelledby="inside-h">
  <div class="wrap">
-  <div class="head">
+  <div class="head rv">
    <h2 id="inside-h">Built like the apps you already open every&nbsp;day.</h2>
    <p class="sub">The Gita was never meant to sit on a shelf. Gita Gen puts it where your thumb already goes, and keeps it short enough to finish.</p>
   </div>
   <div class="phones tilt">
-   <figure>
+   <figure class="rv" style="--d:0.00s">
     <div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><span class="t">9:41</span><i class="di"></i><svg class="ic" viewBox="0 0 68 13"><use href="#sbi"/></svg></div><img src="/img/app-read.webp" alt="Gita Gen reader: verse 2.47 in plain English over a painting of Krishna at sunrise, with the Sanskrit underneath" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>One verse, one painting</b><span>Each verse fills the screen over its own painting, with the Sanskrit underneath. Tap play and it reads to you.</span></figcaption>
    </figure>
-   <figure>
+   <figure class="rv" style="--d:0.12s">
     <div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><span class="t">9:41</span><i class="di"></i><svg class="ic" viewBox="0 0 68 13"><use href="#sbi"/></svg></div><img src="/img/app-ask.webp" alt="Ask the Gita: a question about exam stress answered from verses 1.29, 2.47 and 2.71, each linked, with the app tab bar below" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>Ask what you’re carrying</b><span>Answers come only from the Gita’s verses, and every verse is linked so you can read it yourself.</span></figcaption>
    </figure>
-   <figure>
+   <figure class="rv" style="--d:0.24s">
     <div class="phone"><div class="scr"><div class="sb" aria-hidden="true"><span class="t">9:41</span><i class="di"></i><svg class="ic" viewBox="0 0 68 13"><use href="#sbi"/></svg></div><img src="/img/app-comic.webp" alt="Gita Gen comic: Arjuna sits with his bow on the chariot floor while Krishna stands beside him" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>A comic for every chapter</b><span>Eight warm panels a chapter, made for kids and lovely for grown-ups.</span></figcaption>
    </figure>
@@ -395,7 +447,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
     <li><b>Care first.</b> If someone is struggling, it shows helplines before anything else.</li>
    </ul>
   </div>
-  <div class="chat" role="img" aria-label="An example question and answer from Ask the Gita">
+  <div class="chat rv" role="img" aria-label="An example question and answer from Ask the Gita">
    <p class="q">I’m anxious about my exams and whether I’ll do well.</p>
    <div class="a">
     <p>Feeling anxious before a big test is natural. Even Arjuna felt his hands shake when everything was at stake <i>1.29</i>.</p>
@@ -409,25 +461,25 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec practice" id="practice" aria-labelledby="practice-h">
  <div class="wrap">
-  <div class="head">
+  <div class="head rv">
    <div><div class="lamp-rule" aria-hidden="true"></div><h2 id="practice-h">Carry one verse through the&nbsp;day.</h2></div>
    <p class="sub">Reading is the start. Each morning Gita Gen gives you a Sankalpa, a small intention drawn from a verse, and quiet sessions for the start and end of your day.</p>
   </div>
   <div class="phones">
-   <figure>
+   <figure class="rv" style="--d:0.36s">
     <div class="phone"><div class="scr"><img src="/img/app-sankalpa.webp" alt="Today’s Sankalpa: ‘Each time my mind wanders, I bring it back, gently, without scolding myself’, inspired by Bhagavad Gita 6.26, over a painting of the Himalayas" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>Today’s Sankalpa</b><span>One short intention inspired by a verse. Breathe it in three times and carry it with you. There are 108 of them.</span></figcaption>
    </figure>
-   <figure>
+   <figure class="rv" style="--d:0.48s">
     <div class="phone"><div class="scr"><img src="/img/app-session.webp" alt="A morning session: a breathing circle over a painting of mountains at dawn" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>Guided sessions</b><span>Morning, evening, a five-minute reset and a dim one for sleep. Breathe, read a verse, sit with it. Three to six minutes.</span></figcaption>
    </figure>
-   <figure>
+   <figure class="rv" style="--d:0.60s">
     <div class="phone"><div class="scr"><img src="/img/app-journey.webp" alt="The 21-day journey ‘21 days to a steadier mind’, day 4: Be your own friend, with Bhagavad Gita 6.5 and one small thing to try today" width="786" height="1704" loading="lazy"></div></div>
     <figcaption><b>21 days to a steadier mind</b><span>A verse a day, a few honest lines about it, and one small thing to try. Miss a day and it simply waits for you.</span></figcaption>
    </figure>
   </div>
-  <ul class="themes" aria-label="Sankalpa themes">
+  <ul class="themes rv" aria-label="Sankalpa themes">
    <li>Peace of mind</li><li>Letting go</li><li>Courage</li><li>Self-worth</li><li>Gratitude</li><li>Kindness</li><li>Relationships</li><li>Purpose</li><li>Trust</li>
   </ul>
  </div>
@@ -438,7 +490,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <div>
    <h2 id="story-h">The story the Gita begins&nbsp;with.</h2>
    <p class="sub">Two armies, one chariot, and a warrior who can’t bring himself to fight. Watch the first painted story from the app, right here. Tap the picture to move ahead.</p>
-   <div class="shelf">
+   <div class="shelf rv">
     <figure><img src="/img/shelf-vow.webp" alt="" loading="lazy" width="520" height="780"><figcaption>Bhishma’s vow</figcaption></figure>
     <figure><img src="/img/shelf-eye.webp" alt="" loading="lazy" width="520" height="780"><figcaption>The bird’s eye</figcaption></figure>
     <figure><img src="/img/shelf-fish.webp" alt="" loading="lazy" width="520" height="780"><figcaption>The archer and the fish</figcaption></figure>
@@ -450,7 +502,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
    </div>
    <p class="shelf-note">Eight more painted stories from the Mahabharata are waiting in the app, each one read aloud.</p>
   </div>
-  <div class="player-wrap">
+  <div class="player-wrap rv">
    <div class="player" id="player">
     <div class="scr" id="pscr" role="group" aria-roledescription="story" aria-label="Why Arjuna put down his bow, 10 paintings">
      <div class="shade"></div>
@@ -467,11 +519,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec comics" id="comics" aria-labelledby="comics-h">
  <div class="wrap">
-  <div class="head">
+  <div class="head rv">
    <h2 id="comics-h">The Gita as a comic. For your kids, and for you.</h2>
    <p class="sub">Every chapter told in eight warm, painted panels, with the words typeset clearly beside them. Read it together at bedtime, then tap through to the real verses.</p>
   </div>
-  <div class="panels">
+  <div class="panels rv">
    <figure><img src="/img/comic-01-08.webp" alt="Arjuna sits on the chariot floor, sorrowful, as Krishna reaches out to him" width="640" height="800" loading="lazy"><figcaption>Chapter 1 · Arjuna’s sorrow</figcaption></figure>
    <figure><img src="/img/comic-02-04.webp" alt="Krishna begins to teach Arjuna on the chariot" width="640" height="800" loading="lazy"><figcaption>Chapter 2 · Stand up, Arjuna</figcaption></figure>
    <figure><img src="/img/comic-05-05.webp" alt="Arjuna gently pats a dog, seeing the same spark in every being" width="640" height="800" loading="lazy"><figcaption>Chapter 5 · The lotus leaf</figcaption></figure>
@@ -482,9 +534,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec moods" aria-labelledby="mood-h">
  <div class="wrap">
-  <h2 id="mood-h">There’s a verse for what you’re going&nbsp;through.</h2>
+  <h2 id="mood-h" class="rv">There’s a verse for what you’re going&nbsp;through.</h2>
   <p class="sub">Pick what’s on your mind. These are real verses, in the same plain English you’ll read in the app.</p>
-  <div class="mood-grid">
+  <div class="mood-grid rv">
    <div class="pick" role="group" aria-label="What’s on your mind?" id="pick"></div>
    <div class="mood-card" id="mc"><div class="v" id="mv" aria-live="polite"><p class="s" lang="sa"></p><p class="e"></p><p class="r"></p></div></div>
   </div>
@@ -493,8 +545,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec daily" aria-labelledby="daily-h">
  <div class="wrap">
-  <h2 id="daily-h">Made for every day.</h2>
-  <div class="feat">
+  <h2 id="daily-h" class="rv">Made for every day.</h2>
+  <div class="feat rv">
    <div class="ftr">
     <div class="viz listen" aria-hidden="true">
      <div class="voice on"><span>Warm female voice</span><svg viewBox="0 0 120 24"><path d="M2 12h6M12 6v12M18 3v18M24 8v8M30 5v14M36 9v6M42 2v20M48 7v10M54 10v4M60 4v16M66 8v8M72 3v18M78 9v6M84 6v12M90 10v4M96 5v14M102 9v6M108 11v2M114 12h4"/></svg></div>
@@ -522,14 +574,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec price" id="pricing" aria-labelledby="price-h">
  <div class="wrap">
-  <h2 id="price-h">The price, before you download.</h2>
+  <h2 id="price-h" class="rv">The price, before you download.</h2>
   <p class="sub">Try everything free for 14 days. We remind you two days before your trial ends, and you can cancel in your iPhone Settings.</p>
-  <div class="plans">
+  <div class="plans rv">
    <div class="plan main"><p class="nm">Yearly <span class="note">Best value</span></p><p class="amt">$39.99</p><p class="per">a year, after 14 days free</p><p>About 77 cents a week for all 700 verses, Ask the Gita, audio, comics, stories and widgets.</p></div>
    <div class="plan"><p class="nm">Family</p><p class="amt">$59.99</p><p class="per">a year for up to 6 people, after 14 days free</p><p>Everything in Yearly, for the whole family.</p></div>
    <div class="plan"><p class="nm">Monthly</p><p class="amt">$7.99</p><p class="per">a month, no trial</p><p>Everything in Yearly, if you’d rather not commit.</p></div>
   </div>
-  <div class="promise">
+  <div class="promise rv">
    <div><b>No ads, ever</b><span>Not between verses, not anywhere.</span></div>
    <div><b>No weekly plans</b><span>No small print that adds up.</span></div>
    <div><b>Your data stays yours</b><span>We don’t sell it or share it with advertisers.</span></div>
@@ -541,7 +593,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
  <div class="wrap faq-grid">
-  <h2 id="faq-h">Questions people ask.</h2>
+  <h2 id="faq-h" class="rv">Questions people ask.</h2>
   <div>
    <details><summary>Is this the real Bhagavad Gita?</summary><p>Yes. All 700 verses, in order, with the original Sanskrit on every screen. The English is our own plain rendering, written from the Sanskrit and checked against classic public-domain translations. A Sanskrit scholar reviews every verse before launch.</p></details>
    <details><summary>Which tradition do you follow?</summary><p>None in particular. We give the plain meaning of each verse and leave the deeper interpretation to you, your family and your teachers.</p></details>
@@ -558,7 +610,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 
 <section class="join" id="join" aria-labelledby="join-h">
  <div class="join-art"><img src="/img/m-roots.webp" alt="An open book showing Krishna and Arjuna, beside a lit diya, with a river and temple under the moon" width="900" height="1200" loading="lazy"></div>
- <div class="join-copy" id="box">
+ <div class="join-copy rv" id="box">
   <p class="sk" lang="sa">उद्धरेदात्मनात्मानं</p>
   <h2 id="join-h">Be one of the first to read&nbsp;it.</h2>
   <p class="sub">Join the waitlist and we’ll email you when Gita Gen is ready.</p>
@@ -591,14 +643,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* hero video: plays once, silently, and rests on its last frame */
-const hv = $('#hv');
-if (hv && !reduce) {
- // start when at least half of it is on screen (on phones it sits below the words), and only once
- const vio = new IntersectionObserver(es => { if (es[0].isIntersecting) { vio.disconnect(); hv.play().catch(() => {}); } }, {threshold:.5});
- vio.observe(hv);
+/* hero phone: cycles through the app's screens; the tabs jump to one; it pauses on hover and off screen */
+const shots = $$('#dscr .shot'), tabs = $$('#tabs button'); let hi = 0, htimer = 0, hpause = false, hvis = true;
+const go = (i, user) => { const prev = hi; hi = (i + shots.length) % shots.length; if (prev === hi) return;
+ shots[prev].classList.remove('on'); shots[prev].classList.add('out'); setTimeout(() => shots[prev].classList.remove('out'), 900);
+ shots[hi].classList.add('on'); tabs.forEach((t,k) => t.setAttribute('aria-selected', k === hi)); if (user) loop(); };
+const loop = () => { clearInterval(htimer); if (reduce) return; htimer = setInterval(() => { if (!hpause && hvis) go(hi + 1); }, 3800); };
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i, true); });
+$('#stage').addEventListener('mouseenter', () => hpause = true); $('#stage').addEventListener('mouseleave', () => hpause = false);
+new IntersectionObserver(es => { hvis = es[0].isIntersecting; }).observe($('#stage'));
+loop();
+/* gentle depth: the phone tilts toward the pointer and drifts as you scroll */
+const dev = $('#device');
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+ let tx = 0, ty = 0, sy = 0, raf2 = 0;
+ const paint = () => { raf2 = 0; dev.style.transform = `translateY(${sy * -0.08}px) rotateX(${ty}deg) rotateY(${tx}deg)`; };
+ addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 8; ty = (e.clientY / innerHeight - .5) * -6; raf2 ||= requestAnimationFrame(paint); }, {passive:true});
+ addEventListener('scroll', () => { sy = Math.min(scrollY, 900); raf2 ||= requestAnimationFrame(paint); }, {passive:true});
 }
-
 
 /* nav */
 const nav = $('#nav'); const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12); onScroll(); addEventListener('scroll', onScroll, {passive:true});
