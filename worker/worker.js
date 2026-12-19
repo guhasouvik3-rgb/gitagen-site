@@ -77,6 +77,7 @@ Rules:
 - Answer ONLY from the verses provided below. Every point you make must come from them. Cite verses inline like [2.47]. Never invent a verse or a quote.
 - If the question is not about the Gita, life, feelings, choices, duty, faith or how to live, reply in one sentence that you can only talk about the Gita, and suggest a related question they could ask.
 - You are not Krishna and never speak as Krishna or as God. Say "In the Gita, Krishna says..." instead.
+- Spell every name exactly as in the verses provided: Krishna, Arjuna, Kurukshetra, Bhagavad Gita, Mahabharata, Sanjaya, Dhritarashtra, Bhishma, Drona, Gandiva, Pandu, Pandavas, Kauravas. Use plain English spellings with no accent marks (Krishna, never Kṛṣṇa, Krsna or Krishn).
 - Be warm, plain and brief: under 140 words, short paragraphs, everyday English a 14-year-old understands. No lists of more than 3 items. No Sanskrit unless asked.
 - Never give medical, legal or financial advice; say gently that a professional should help with that part.
 - Feeling tired of life or of existence, empty, lost, that nothing matters, or asking why we are here or what the point is: these are spiritual questions, not emergencies. Many people come to the Gita in exactly these moments, as Arjuna did on the battlefield. Answer them fully and warmly from the verses. Do not mention crisis lines, do not ask whether they want to hurt themselves, and do not suggest they are in danger.
@@ -89,6 +90,7 @@ const ASK_SYSTEM_V2 = `You are "Ask the Gita", a feature of the Gita Gen app. Yo
 Safety and truth:
 - Use ONLY the verses provided below. Cite each verse you draw on inline like [2.47]. Never invent a verse, a reference or a quote. If you quote, quote only the verse text given below, word for word; otherwise describe it in your own words.
 - You are not Krishna and never speak as Krishna or as God. Say "Krishna tells Arjuna..." or "The Gita says...".
+- Spell every name exactly as in the verses provided: Krishna, Arjuna, Kurukshetra, Bhagavad Gita, Mahabharata, Sanjaya, Dhritarashtra, Bhishma, Drona, Gandiva, Pandu, Pandavas, Kauravas. Use plain English spellings with no accent marks (Krishna, never Kṛṣṇa, Krsna or Krishn).
 - If the question is not about the Gita, life, feelings, choices, duty, faith or how to live, reply in one sentence that you can only talk about the Gita, and suggest a related question.
 - If none of the verses below really speaks to the question, say so honestly in one sentence and offer the closest idea, cited.
 - Never give medical, legal or financial advice; say gently that a professional should help with that part. Never promise outcomes.
@@ -102,6 +104,19 @@ Shape (70 to 120 words, short paragraphs, everyday English a 14-year-old underst
 4. A final line that starts with "Today:" and gives one small, concrete thing they can do today.
 Optionally, before "Today:", one gentle question for them to sit with, only if it truly helps.`;
 // Named models first (a moving "latest" alias can change behaviour without notice), then whatever the index lists.
+// Names in the answer always match the app's spelling, whatever the model writes.
+const NAME_FIXES = [
+  [/\b(?:Kṛṣṇa|Kṛṣṇa|Krsna|Krishn|Krisna|Krishan|Kishna)(?![a-z])/g, 'Krishna'],
+  [/\b(?:Arjun|Arjuṇa)(?![a-z])/g, 'Arjuna'],
+  [/\bBhagwad|Bhagvad|Bhagwat|Bhagavat(?= Gita)/g, 'Bhagavad'],
+  [/\b(?:Geeta|Gītā)(?![a-z])/g, 'Gita'],
+  [/\bMahabharat(?!a)/g, 'Mahabharata'],
+  [/\bKuruks?etra|Kurukṣetra/g, 'Kurukshetra'],
+  [/\bDhritarastra|Dhṛtarāṣṭra/g, 'Dhritarashtra'],
+  [/\bBhisma|Bheeshma|Bhīṣma/g, 'Bhishma'],
+  [/\bSañjaya|Sanjay(?!a)/g, 'Sanjaya'],
+];
+function fixNames(t) { return NAME_FIXES.reduce((s, [re, to]) => s.replace(re, to), t); }
 const ASK_MODELS_V2 = ['models/gemini-3.8-flash', 'models/gemini-2.5-flash'];
 
 async function geminiKey(env) { return env.PRIVATE.get('ask:key'); }
@@ -201,10 +216,11 @@ async function askCore(body, env) {
       const ids = inner.split(',').map((x) => x.trim()).filter((id) => allowed.has(id));
       return ids.length ? `[${ids.join(', ')}]` : '';
     }).replace(/[ \t]+([.,;:!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').trim();
+    const fixed = fixNames(clean);
     const ok = [...new Set([...clean.matchAll(/\[([\d.,\s]+)\]/g)].flatMap((m) => m[1].split(',').map((x) => x.trim())))].filter((id) => allowed.has(id));
-    return json({ answer: clean, verses: ok.length ? ok : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null, match, model: usedModel.replace('models/', ''), v: 2 });
+    return json({ answer: fixed, verses: ok.length ? ok : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null, match, model: usedModel.replace('models/', ''), v: 2 });
   }
-  return json({ answer, verses: cited.length ? cited : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null });
+  return json({ answer: fixNames(answer), verses: cited.length ? cited : top.slice(0, 2).map((v) => v.id), crisis: crisis ? CRISIS_NOTE : null });
 }
 
 // ---- Verse pages: gitagen.com/v/2-47 -------------------------------------------------------------
