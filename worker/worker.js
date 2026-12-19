@@ -371,7 +371,7 @@ export default {
     if (L[k]) return Response.redirect('https://gitagen.com/?utm_source=' + L[k][0] + '&utm_medium=social&utm_campaign=' + L[k][1], 302);
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\nDisallow: /audio/\nDisallow: /audio-upload/\nDisallow: /api/\n', { headers: { 'content-type': 'text/plain' } });
     let p = url.pathname.replace(/\/$/, '') || '/';
-    const isAsset = /^\/img\/[a-z0-9-]+\.(webp|jpg|png|svg|mp4)$/.test(p);
+    const isAsset = /^\/(img|social\/w[0-9]+)\/[a-z0-9-]+\.(webp|jpg|png|svg|mp4)$/.test(p);
     if (!isAsset) p = PAGES[p] || '/index.html';
     const ext = p.split('.').pop();
     // Video needs byte ranges (Safari on iPhone will not play it otherwise).
