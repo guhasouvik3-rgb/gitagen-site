@@ -361,6 +361,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.player .fr img{animation:none!important}.mood-card img{transition:opacity .3s}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script>
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-ph]'); if (!a) return; try { posthog.capture(a.dataset.ph, { place: a.dataset.place || null, to: a.dataset.to || null }); } catch {} });
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset get_distinct_id set_config opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+// Anonymous site analytics: no cookies or local storage (persistence: memory), no session recording, no emails ever sent.
+posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'identified_only',disable_session_recording:true,capture_pageleave:true,mask_all_text:false,mask_all_element_attributes:false});
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sbi" viewBox="0 0 68 13"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.6" y="6" width="3" height="6" rx=".8"/><rect x="9.2" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.8" y="1" width="3" height="11" rx=".8"/><circle cx="29.5" cy="10.3" r="1.7"/></g><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M22.6 4.9a9.8 9.8 0 0 1 13.8 0"/><path d="M25.3 7.6a5.9 5.9 0 0 1 8.4 0"/></g><rect x="41.5" y=".5" width="23.5" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="43.5" y="2.5" width="17" height="8" rx="2.2" fill="currentColor"/><rect x="66" y="4.5" width="1.7" height="4" rx=".85" fill="currentColor" fill-opacity=".45"/></symbol></svg>
@@ -384,7 +390,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
    <h1 id="hero-h" class="enter" style="--d:.2s">Do your work. Let go of how it turns&nbsp;out.</h1>
    <p class="lede enter" style="--d:.32s"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
    <div class="cta enter" style="--d:.44s">
-    <div class="ctas"><a class="btn" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
+    <div class="ctas"><a class="btn" data-ph="beta_click" data-place="hero" data-to="ios" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" data-ph="beta_click" data-place="hero" data-to="android" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
     <span class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3.1A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 1 0-.7.4l1.7 3C3.6 11 1.7 13.8 1.4 17h21.2c-.3-3.2-2.2-6-5-7.5zM7 14.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Free beta now through Apple’s TestFlight. App Store and Google Play in early 2027.</span>
    </div>
   </div>
@@ -605,7 +611,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
    <details><summary>Is Ask the Gita a chatbot?</summary><p>It uses AI to write each answer, but only from the Gita’s verses in our plain English, and it links every verse it uses so you can check it. It won’t pretend to be Krishna, won’t give medical, legal or money advice, and shows helplines first if someone is struggling.</p></details>
    <details><summary>Can I listen instead of reading?</summary><p>Yes. Every verse and its meaning is read aloud in a warm, calm voice. Choose a female or male narrator in your profile.</p></details>
    <details><summary>Is it good for kids?</summary><p>Yes. Each chapter has a gentle picture-book comic, and the plain English is written so a 12-year-old can follow it. The Family plan covers up to six people.</p></details>
-   <details><summary>When can I get it?</summary><p>You can try it free today. On iPhone, <a href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">join the beta</a> through Apple’s TestFlight app. On Android, <a href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">email us your Gmail</a> and we’ll send you a Play Store invite. The full launch on the App Store and Google Play is in early 2027. Join the waitlist and we’ll email you on launch day, with a founding member price of $29.99 for your first year.</p></details>
+   <details><summary>When can I get it?</summary><p>You can try it free today. On iPhone, <a data-ph="beta_click" data-place="faq" data-to="ios" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">join the beta</a> through Apple’s TestFlight app. On Android, <a data-ph="beta_click" data-place="faq" data-to="android" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">email us your Gmail</a> and we’ll send you a Play Store invite. The full launch on the App Store and Google Play is in early 2027. Join the waitlist and we’ll email you on launch day, with a founding member price of $29.99 for your first year.</p></details>
   </div>
  </div>
 </section>
@@ -616,7 +622,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <p class="sk" lang="sa">उद्धरेदात्मनात्मानं</p>
   <h2 id="join-h">Try it free while it’s in&nbsp;beta.</h2>
   <p class="sub">The whole app, free during the beta. On iPhone it opens Apple’s TestFlight app. On Android, send us your Gmail and we’ll add you.</p>
-  <div class="ctas beta"><a class="btn" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
+  <div class="ctas beta"><a class="btn" data-ph="beta_click" data-place="join" data-to="ios" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" data-ph="beta_click" data-place="join" data-to="android" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
   <p class="sub" style="margin-top:34px">Or join the waitlist and we’ll email you on launch day.</p>
   <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>$29.99 for their first year</b> (then $39.99 a year). We email your code on launch day. The offer ends 30 days after launch.</p>
   <form class="f" id="f" novalidate>
@@ -632,10 +638,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
 <footer>
  <div class="wrap">
   <span class="brand"><i aria-hidden="true">गी</i>Gita Gen</span>
-  <a href="https://www.instagram.com/gitagenapp" rel="me noopener" target="_blank">Instagram</a>
-  <a href="https://www.tiktok.com/@gitagenapp" rel="me noopener" target="_blank">TikTok</a>
-  <a href="https://www.youtube.com/@gitagenapp" rel="me noopener" target="_blank">YouTube</a>
-  <a href="https://www.facebook.com/profile.php?id=61597406404762" rel="me noopener" target="_blank">Facebook</a>
+  <a data-ph="social_click" data-to="instagram" href="https://www.instagram.com/gitagenapp" rel="me noopener" target="_blank">Instagram</a>
+  <a data-ph="social_click" data-to="tiktok" href="https://www.tiktok.com/@gitagenapp" rel="me noopener" target="_blank">TikTok</a>
+  <a data-ph="social_click" data-to="youtube" href="https://www.youtube.com/@gitagenapp" rel="me noopener" target="_blank">YouTube</a>
+  <a data-ph="social_click" data-to="facebook" href="https://www.facebook.com/profile.php?id=61597406404762" rel="me noopener" target="_blank">Facebook</a>
   <a href="mailto:hello@gitagen.com">hello@gitagen.com</a>
   <a href="/privacy">Privacy</a>
   <span>© 2026 Gita Gen</span>
@@ -759,7 +765,7 @@ f.addEventListener('submit', async e => { e.preventDefault();
  btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span class="sr">Joining</span>'; msg.textContent = 'Joining…';
  try { if (!await insert('waitlist', {email, utm_source:qp.get('utm_source'), utm_medium:qp.get('utm_medium'), utm_campaign:qp.get('utm_campaign'), utm_content:qp.get('utm_content'), referrer:(document.referrer && !document.referrer.includes('gitagen.com')) ? document.referrer.slice(0,200) : null})) throw 0;
   btn.innerHTML = '<svg class="ok" viewBox="0 0 20 20" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Joined';
-  msg.textContent = 'You’re on the list.'; navigator.vibrate && navigator.vibrate(20);
+  msg.textContent = 'You’re on the list.'; try { posthog.capture('waitlist_joined'); } catch {} navigator.vibrate && navigator.vibrate(20);
   setTimeout(survey, reduce ? 300 : 900); }
  catch { btn.disabled = false; btn.textContent = 'Join the waitlist'; msg.textContent = 'That didn’t go through. Check your connection and try again.'; } });
 const Q = [['heard','Where did you find us?',[['tiktok','TikTok'],['instagram','Instagram'],['friend','A friend or family'],['search','Google or App Store'],['other','Somewhere else']]],
