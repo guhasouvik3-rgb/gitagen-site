@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gitagen.com/">
 <meta property="og:title" content="Gita Gen: the Bhagavad Gita in plain English">
-<meta property="og:description" content="For everyone who grew up Hindu and never got to read it. Five minutes a day. Coming to iPhone and Android. Join the waitlist.">
+<meta property="og:description" content="For everyone who grew up Hindu and never got to read it. Five minutes a day. Free beta on iPhone now, Android by invite.">
 <meta property="og:image" content="https://gitagen.com/img/og-chariot.jpg">
 <meta property="og:image:secure_url" content="https://gitagen.com/img/og-chariot.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -95,6 +95,8 @@ h2{font-size:clamp(36px,4.6vw,60px);line-height:1.06}
 .hero .lede{margin-top:26px;font-size:clamp(17px,1.45vw,20px);color:var(--dim);max-width:31em}
 .hero .lede b{color:var(--text);font-weight:600}
 .hero .cta{display:flex;align-items:center;gap:22px;margin-top:38px;flex-wrap:wrap}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}.ctas.beta{margin:26px 0 4px}
+@media (max-width:600px){.ctas{flex-direction:column;align-items:stretch;width:100%}.ctas .btn{width:100%}}
 .hero .when{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mist)}
 .hero .when svg{width:16px;height:16px;fill:currentColor;flex:none}.hero .when svg+svg{margin-left:-4px}
 .stage{position:relative;justify-self:center;width:min(100%,340px,calc((100svh - 250px) * .47));min-width:250px;perspective:1400px}
@@ -369,7 +371,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
   <nav class="nav-links" aria-label="Page">
    <a href="#inside">The app</a><a href="#ask">Ask the Gita</a><a href="#practice">Daily practice</a><a href="#stories">Stories</a><a href="#comics">Comics</a><a href="#pricing">Pricing</a>
   </nav>
-  <a class="btn sm" href="#join">Join the waitlist</a>
+  <a class="btn sm" href="#join">Try it free</a>
  </div>
 </header>
 
@@ -382,8 +384,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
    <h1 id="hero-h" class="enter" style="--d:.2s">Do your work. Let go of how it turns&nbsp;out.</h1>
    <p class="lede enter" style="--d:.32s"><b>Gita Gen</b> is all 700 verses of the Bhagavad Gita in plain English, with the Sanskrit on every screen, read aloud in a warm voice. Ask it what you’re carrying, read it with your kids as a comic, and finish in five minutes a day. For everyone who grew up Hindu and never got to read it.</p>
    <div class="cta enter" style="--d:.44s">
-    <a class="btn" href="#join">Join the waitlist</a>
-    <span class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3.1A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 1 0-.7.4l1.7 3C3.6 11 1.7 13.8 1.4 17h21.2c-.3-3.2-2.2-6-5-7.5zM7 14.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Coming to iPhone and Android in early 2027</span>
+    <div class="ctas"><a class="btn" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
+    <span class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3.1A10.6 10.6 0 0 0 12 8.2c-1.7 0-3.3.4-4.8 1L5.4 6.1a.4.4 0 1 0-.7.4l1.7 3C3.6 11 1.7 13.8 1.4 17h21.2c-.3-3.2-2.2-6-5-7.5zM7 14.4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Free beta now through Apple’s TestFlight. App Store and Google Play in early 2027.</span>
    </div>
   </div>
   <div class="stage enter" id="stage">
@@ -603,7 +605,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
    <details><summary>Is Ask the Gita a chatbot?</summary><p>It uses AI to write each answer, but only from the Gita’s verses in our plain English, and it links every verse it uses so you can check it. It won’t pretend to be Krishna, won’t give medical, legal or money advice, and shows helplines first if someone is struggling.</p></details>
    <details><summary>Can I listen instead of reading?</summary><p>Yes. Every verse and its meaning is read aloud in a warm, calm voice. Choose a female or male narrator in your profile.</p></details>
    <details><summary>Is it good for kids?</summary><p>Yes. Each chapter has a gentle picture-book comic, and the plain English is written so a 12-year-old can follow it. The Family plan covers up to six people.</p></details>
-   <details><summary>When can I get it?</summary><p>Gita Gen is coming to iPhone and Android in early 2027. Join the waitlist and we’ll email you the day it’s ready, with a founding member price of $29.99 for your first year.</p></details>
+   <details><summary>When can I get it?</summary><p>You can try it free today. On iPhone, <a href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">join the beta</a> through Apple’s TestFlight app. On Android, <a href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">email us your Gmail</a> and we’ll send you a Play Store invite. The full launch on the App Store and Google Play is in early 2027. Join the waitlist and we’ll email you on launch day, with a founding member price of $29.99 for your first year.</p></details>
   </div>
  </div>
 </section>
@@ -612,8 +614,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--text)}
  <div class="join-art"><img src="/img/m-roots.webp" alt="An open book showing Krishna and Arjuna, beside a lit diya, with a river and temple under the moon" width="900" height="1200" loading="lazy"></div>
  <div class="join-copy rv" id="box">
   <p class="sk" lang="sa">उद्धरेदात्मनात्मानं</p>
-  <h2 id="join-h">Be one of the first to read&nbsp;it.</h2>
-  <p class="sub">Join the waitlist and we’ll email you when Gita Gen is ready.</p>
+  <h2 id="join-h">Try it free while it’s in&nbsp;beta.</h2>
+  <p class="sub">The whole app, free during the beta. On iPhone it opens Apple’s TestFlight app. On Android, send us your Gmail and we’ll add you.</p>
+  <div class="ctas beta"><a class="btn" href="https://testflight.apple.com/join/TRmVjRpx" target="_blank" rel="noopener">Try it free on iPhone</a><a class="btn ghost" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20">Android invite</a></div>
+  <p class="sub" style="margin-top:34px">Or join the waitlist and we’ll email you on launch day.</p>
   <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>$29.99 for their first year</b> (then $39.99 a year). We email your code on launch day. The offer ends 30 days after launch.</p>
   <form class="f" id="f" novalidate>
    <label class="sr" for="email">Email address</label>
