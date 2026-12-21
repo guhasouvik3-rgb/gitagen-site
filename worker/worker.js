@@ -140,7 +140,8 @@ async function bump(key, limit) {
   await caches.default.put(req, new Response(String(n + 1), { headers: { 'cache-control': 'max-age=172800' } }));
   return true;
 }
-const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+// No CORS header: only the apps (which don't need one) call these, so other websites can't spend Ask on their visitors' behalf.
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 async function ask(request, env) {
   let body;
@@ -374,7 +375,6 @@ export default {
       return new Response(null, { status: r.ok ? 204 : 502 });
     }
     if (url.pathname === '/api/ask') {
-      if (request.method === 'OPTIONS') return new Response(null, { headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type' } });
       if (request.method === 'POST') return ask(request, env);
       return new Response('Method not allowed', { status: 405 });
     }

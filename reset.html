@@ -80,8 +80,11 @@ input::placeholder{color:#A19CB6}
   history.replaceState(null, '', location.pathname);
   if (!token) { show('bad'); return; }
   var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // The link is handed to the app only on iPhone and iPad. On Android another app could claim the
+  // gitagen:// address, so there the password is set on this page instead.
+  var apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   $('open').href = 'gitagen://reset?token_hash=' + encodeURIComponent(token);
-  show(phone ? 'choose' : 'form');
+  show(apple ? 'choose' : 'form');
   $('here').onclick = function () { show('form'); $('pw').focus(); };
 
   var pw = $('pw');
@@ -107,7 +110,7 @@ input::placeholder{color:#A19CB6}
       }
       await sb.auth.signOut({ scope: 'local' }).catch(function () {});
       var email = verified && verified.email;
-      if (phone) { $('signin').hidden = false; if (email) $('signin').href = 'gitagen://account?mode=signin&email=' + encodeURIComponent(email); }
+      if (phone) $('signin').hidden = false;
       if (email) $('doneText').innerHTML = 'Sign in to Gita Gen as <b></b> with your new password. Your reading is waiting.';
       if (email) $('doneText').querySelector('b').textContent = email;
       show('done');
