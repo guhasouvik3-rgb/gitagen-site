@@ -2,8 +2,8 @@ const SHA = 'fecef44b5794c395fdb866eea44ca896208ee2be';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
-const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8', ico:'image/x-icon' };
-const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/reset': '/reset.html', '/favicon.ico': '/favicon.ico' };
+const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8', ico:'image/x-icon', xml:'application/xml; charset=utf-8' };
+const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/reset': '/reset.html', '/favicon.ico': '/favicon.ico', '/sitemap.xml': '/sitemap.xml' };
 
 // Verse narration lives in Workers KV (binding AUDIO), keyed "<voice>/<verse>.m4a".
 // Only the gitagen-app repo's own GitHub Actions can upload: each upload carries a GitHub OIDC token,
@@ -415,7 +415,7 @@ export default {
     const L = { i1:['instagram','acct1'], i2:['instagram','acct2'], i3:['instagram','acct3'], i4:['instagram','acct4'], t1:['tiktok','acct1'], t2:['tiktok','acct2'], t3:['tiktok','acct3'], t4:['tiktok','acct4'], f1:['facebook','page'], f2:['facebook','post'], y1:['youtube','channel'], y2:['youtube','shorts'] };
     const k = url.pathname.replace(/^\/|\/$/g, '').toLowerCase();
     if (L[k]) return Response.redirect('https://gitagen.com/?utm_source=' + L[k][0] + '&utm_medium=social&utm_campaign=' + L[k][1], 302);
-    if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\nDisallow: /audio/\nDisallow: /audio-upload/\nDisallow: /api/\n', { headers: { 'content-type': 'text/plain' } });
+    if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\nDisallow: /audio/\nDisallow: /audio-upload/\nDisallow: /api/\nSitemap: https://gitagen.com/sitemap.xml\n', { headers: { 'content-type': 'text/plain' } });
     let p = url.pathname.replace(/\/$/, '') || '/';
     const isAsset = /^\/(img|social\/w[0-9]+)\/[a-z0-9-]+\.(webp|jpg|png|svg|mp4)$/.test(p);
     if (!isAsset) p = PAGES[p] || '/index.html';
