@@ -68,6 +68,7 @@ async function serveAudio(request, env, key) {
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta';
 const ASK_DAILY_LIMIT = 25;      // questions per device per day
 const ASK_GLOBAL_LIMIT = 4000;   // questions per day across everyone, a cost ceiling
+const ASK_IP_LIMIT = 75;         // questions per internet address per day (device codes can be faked; addresses are harder)
 const CRISIS_RE = /\b(suicid\w*|kill (myself|me)|end (my|it all)|want to die|self[- ]?harm|cut(ting)? myself|hurt myself|no reason to live|overdose)\b/i;
 const CRISIS_NOTE = "If you're thinking about ending your life or hurting yourself, please reach out right now. In the US or Canada call or text 988. In the UK and Ireland call Samaritans on 116 123. In India call Tele-MANAS on 14416. If you're in danger, call your local emergency number (911, 999 or 112). You don't have to carry this alone.";
 let INDEX = null;
@@ -144,7 +145,35 @@ const json = (o, status = 200) => new Response(JSON.stringify(o), { status, head
 async function ask(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+  // A second limit by internet address, kept in KV (shared by every data centre). The address is hashed with
+  // the date, so it can't be read back and changes every day.
+  if (body && body.only !== 'verses') {
+    const ip = request.headers.get('cf-connecting-ip');
+    if (ip) {
+      const day = new Date().toISOString().slice(0, 10);
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${ip}|${day}`)))].slice(0, 10).map((x) => x.toString(16).padStart(2, '0')).join('');
+      const k = `ipq:${h}`;
+      const n = Number(await env.PRIVATE.get(k)) || 0;
+      if (n >= ASK_IP_LIMIT) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
+      await env.PRIVATE.put(k, String(n + 1), { expirationTtl: 172800 }).catch(() => {});
+    }
+  }
   return askCore(body, env);
+}
+
+// Report an answer from the app: the answer, its verses and a reason, never the question. Kept 180 days.
+async function report(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+  const device = String(b.device || '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 64);
+  const answer = String(b.answer || '').slice(0, 4000);
+  const reason = ['wrong', 'harmful', 'other'].includes(b.reason) ? b.reason : 'other';
+  const verses = Array.isArray(b.verses) ? b.verses.map((v) => String(v).replace(/[^0-9.]/g, '').slice(0, 6)).filter(Boolean).slice(0, 12) : [];
+  if (!answer || !device) return json({ error: 'bad request' }, 400);
+  const day = new Date().toISOString().slice(0, 10);
+  if (!(await bump(`rr:${device}:${day}`, 20))) return json({ ok: true });
+  await env.PRIVATE.put(`report:${day}:${crypto.randomUUID()}`, JSON.stringify({ at: new Date().toISOString(), reason, verses, answer, device }), { expirationTtl: 180 * 86400 });
+  return json({ ok: true });
 }
 
 async function askCore(body, env) {
@@ -317,6 +346,7 @@ export default {
       if (!token || url.searchParams.get('k') !== token) return new Response('Not found', { status: 404 });
       return askCore({ question: url.searchParams.get('q') || '', device: 'preview', v: 2, name: url.searchParams.get('name') || '' }, env);
     }
+    if (url.pathname === '/api/report' && request.method === 'POST') return report(request, env);
     // Server switches for the app: GET /api/flags → JSON object from PRIVATE app:flags (e.g. {"sessions":false}).
     // Missing key or bad JSON → {} and the app keeps every feature on.
     if (url.pathname === '/api/flags' && request.method === 'GET') {
