@@ -2,8 +2,8 @@ const SHA = '711b744dfa9eefce4ea7606a9546f479d18c118e';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
-const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8' };
-const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/reset': '/reset.html' };
+const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8', ico:'image/x-icon' };
+const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/reset': '/reset.html', '/favicon.ico': '/favicon.ico' };
 
 // Verse narration lives in Workers KV (binding AUDIO), keyed "<voice>/<verse>.m4a".
 // Only the gitagen-app repo's own GitHub Actions can upload: each upload carries a GitHub OIDC token,
