@@ -317,7 +317,7 @@ ${who ? `<p class="who">${esc(who)}</p>` : ''}
 ${verse.sa ? `<p class="sa" lang="sa">${esc(verse.sa.replace(/[ ]*[।॥]+/g, '').trim())}</p>` : ''}
 <p class="ref">Bhagavad Gita ${id} · Chapter ${ch}${verse.title ? `, ${esc(verse.title)}` : ''}</p>
 <div class="means"><span>What it means</span>${esc(verse.means)}</div>
-<div class="cta"><a class="btn" href="https://testflight.apple.com/join/TRmVjRpx">Try it free on iPhone</a><span class="when">Free beta through Apple’s TestFlight. On Android? <a href="/#join" style="color:inherit">Get an invite</a>.</span></div>
+<div class="cta"><a class="btn" href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913">Pre-order free on iPhone</a><span class="when">Out on 14 January 2027. On Android? <a href="/#join" style="color:inherit">Get a beta invite</a>.</span></div>
 <p class="note">Plain English by Gita Gen. A draft under scholar review.</p>
 </main></body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
