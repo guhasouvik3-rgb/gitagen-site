@@ -187,9 +187,13 @@ async function askCore(body, env) {
   // only: 'verses' is the fast first half of a question: the closest verses in about a second, so the
   // app can show them while the full answer is written. It has its own, looser limit.
   const versesOnly = body.only === 'verses';
-  if (versesOnly && !(await bump(`rlv:${device}:${day}`, ASK_DAILY_LIMIT * 4))) return json({ verses: [] });
-  if (!versesOnly && !(await bump(`rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
-  if (!versesOnly && !(await bump(`rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
+  // only: 'path' is "Make my own path" in the app: the 14 verses closest to what someone wrote, in order,
+  // so the app can make seven days of two verses. No AI writing, just the search. Same loose limit.
+  const pathMode = body.only === 'path';
+  if ((versesOnly || pathMode) && !(await bump(`rlv:${device}:${day}`, ASK_DAILY_LIMIT * 4))) return json({ verses: [] });
+  if (pathMode && CRISIS_RE.test(question)) return json({ verses: [], crisis: CRISIS_NOTE });
+  if (!versesOnly && !pathMode && !(await bump(`rl:${device}:${day}`, ASK_DAILY_LIMIT))) return json({ error: 'limit', message: 'That’s all the questions for today. Come back tomorrow, or sit with today’s answers for a while.' }, 429);
+  if (!versesOnly && !pathMode && !(await bump(`rl:all:${day}`, ASK_GLOBAL_LIMIT))) return json({ error: 'busy', message: 'Ask the Gita is very busy right now. Please try again a little later.' }, 503);
 
   const [index, key] = await Promise.all([loadIndex(env), geminiKey(env)]);
   if (!index || !key) return json({ error: 'unavailable', message: 'Ask the Gita is being set up. Please try again soon.' }, 503);
@@ -203,7 +207,9 @@ async function askCore(body, env) {
   });
   if (!er.ok) return json({ error: 'unavailable', message: 'Ask the Gita couldn’t answer just now. Please try again.' }, 502);
   const q = (await er.json()).embedding.values;
-  const ranked = index.verses.map((v) => ({ v, s: cosine(q, v.e) })).sort((a, b) => b.s - a.s).slice(0, 7);
+  const all = index.verses.map((v) => ({ v, s: cosine(q, v.e) })).sort((a, b) => b.s - a.s);
+  if (pathMode) return json({ verses: all.filter((x) => /^(Krishna|Arjuna)$/.test(x.v.speaker || '')).slice(0, 14).map((x) => x.v.id) });
+  const ranked = all.slice(0, 7);
   const top = ranked.map((x) => x.v);
   const match = Math.round((ranked[0]?.s || 0) * 1000) / 1000;
 
