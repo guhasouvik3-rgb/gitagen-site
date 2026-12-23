@@ -1,4 +1,4 @@
-const SHA = 'eaef36272f52f6b967a97b2de928836a37deb07c';
+const SHA = '5056de06456bdbf54bdf08c6fe2f5fb91e83765b';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
