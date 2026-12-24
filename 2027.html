@@ -30,39 +30,79 @@ a{color:inherit}
 .foot{text-align:center;font-size:12px;color:rgba(255,255,255,.45);padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.hero{min-height:52svh;background:linear-gradient(180deg,rgba(19,26,46,.25),rgba(19,26,46,.65) 55%,#131A2E),url(/img/hero-ghats.webp) center 35%/cover;display:flex;flex-direction:column}
-.intro{margin-top:auto;padding:0 22px 26px;max-width:620px;width:100%;align-self:center}
-h1{font-family:Tiro,serif;font-weight:400;font-size:clamp(34px,9vw,52px);line-height:1.08;letter-spacing:-.01em}
-.intro p{margin-top:12px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.85)}
-.form{max-width:620px;margin:0 auto;padding:6px 22px 0;display:flex;gap:10px;flex-wrap:wrap}
-.form input{flex:1 1 220px;min-width:0;font:400 18px Hanken,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:15px 20px}
-.form input::placeholder{color:rgba(255,255,255,.5)}
-.form .btn{flex:0 0 auto}
-.out{max-width:620px;margin:26px auto 0;padding:0 22px;display:none}
-.out.on{display:block}
-canvas{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.read{display:block;text-align:center;margin-top:14px;font-size:15px;color:#E2B25A}
-.small{font-size:13px;color:rgba(255,255,255,.55);text-align:center;margin-top:12px}
+html{overflow-x:hidden}
+body{background:#0C1024;min-height:100svh;position:relative;overflow-x:hidden}
+.wrap>*{min-width:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(60% 55% at 78% 30%,rgba(226,178,90,.16),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(29,101,96,.18),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:28px 32px}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:24px 32px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;min-height:calc(100svh - 190px)}
+.copy{max-width:520px}
+.num{font-family:Tiro,serif;font-size:15px;letter-spacing:.32em;color:#E2B25A;display:flex;align-items:center;gap:14px}
+.num::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,#E2B25A,transparent)}
+h1{font-family:Tiro,serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1.02;letter-spacing:-.02em;margin-top:22px}
+.lede{margin-top:22px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.72);max-width:440px}
+.field{margin-top:36px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(226,178,90,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);max-width:460px;transition:border-color .2s}
+.field:focus-within{border-color:#E2B25A}
+.field input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:400 18px Hanken,system-ui,sans-serif;padding:12px 18px}
+.field input::placeholder{color:rgba(255,255,255,.42)}
+.field .btn{padding:14px 22px;white-space:nowrap}
+.btn.gold{background:linear-gradient(180deg,#EBC173,#D9A548);color:#1A1405;box-shadow:0 6px 20px rgba(226,178,90,.25)}
+.note{margin-top:14px;font-size:13px;color:rgba(255,255,255,.45)}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center}
+.frame{position:relative;width:min(380px,100%);aspect-ratio:9/16;border-radius:26px;padding:6px;background:linear-gradient(160deg,rgba(226,178,90,.5),rgba(255,255,255,.06) 45%,rgba(226,178,90,.3));box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04)}
+canvas{display:block;width:100%;height:100%;border-radius:19px;background:#111733}
+.glow{position:absolute;inset:12% 0 auto;height:70%;background:radial-gradient(closest-side,rgba(226,178,90,.22),transparent);filter:blur(30px);z-index:-1}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;opacity:.35;pointer-events:none;transition:opacity .3s}
+.acts.on{opacity:1;pointer-events:auto}
+.btn.line{background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff;padding:13px 20px}
+.read{margin-top:14px;font-size:14px;color:#E2B25A;text-decoration:none;min-height:20px}
+.read:hover{text-decoration:underline}
+.strip{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 32px}
+.strip div{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}
+.strip p{font-size:15px;color:rgba(255,255,255,.7);line-height:1.5}
+.strip p b{font-family:Tiro,serif;font-weight:400;font-size:19px;color:#fff;display:block}
+.strip img{height:46px;display:block}
+.foot{position:relative;z-index:1}
+@media (max-width:860px){
+ .top{padding:22px}
+ .wrap{grid-template-columns:1fr;gap:40px;padding:8px 22px 32px;min-height:0}
+ .copy{max-width:none}
+ h1{font-size:clamp(40px,11vw,56px)}
+ .lede{font-size:17px}
+ .frame{width:min(310px,82vw)}
+ .strip{padding:0 22px}.strip div{justify-content:center;text-align:center}
+}
 
 </style><script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify reset get_distinct_id set_config opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'identified_only',disable_session_recording:true,capture_pageleave:true});
 function ph(n,p){try{posthog.capture(n,p||{})}catch(e){}}
 </script></head><body>
-<header class="hero"><div class="top"><a class="logo" href="/"><b>गी</b>Gita Gen</a></div>
-<div class="intro"><h1>Your Gita verse for 2027</h1><p>Type your name. Get one verse from the Bhagavad Gita to carry into the new year, in plain English, as a card for your Story.</p></div></header>
-<form class="form" id="go"><label for="name" class="sr" style="position:absolute;left:-9999px">Your first name</label>
-<input id="name" maxlength="28" autocomplete="given-name" placeholder="Your first name"><button class="btn gold" type="submit">Get my verse</button></form>
-<section class="out" id="out" aria-live="polite"><canvas id="card" width="1080" height="1920" role="img" aria-label="Your verse card"></canvas>
-<div class="acts"><button class="btn gold" id="share" type="button">Share to Story</button><button class="btn ghost" id="save" type="button">Save image</button><button class="btn ghost" id="copy" type="button">Copy link</button></div>
-<a class="read" id="read" href="/">Read the verse</a>
-<p class="small">Your name picks one of 36 verses, so friends get different ones. Your name stays on your phone.</p></section>
-<main style="padding:0 22px"><div class="pre"><p>All 700 verses in plain English, with the Sanskrit, stories and comics. Out on iPhone 14 January.</p>
-<a class="btn" href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913" onclick="ph('preorder_click',{place:'2027'})">Pre-order Gita Gen free</a></div></main>
+<header class="top"><a class="logo" href="/"><b>गी</b>Gita Gen</a></header>
+<main class="wrap">
+<section class="copy">
+<p class="num">२०२७</p>
+<h1>Your Gita verse for 2027</h1>
+<p class="lede">Type your name and receive one verse from the Bhagavad Gita to carry into the new year, in plain English, ready for your Story.</p>
+<form class="field" id="go"><label for="name" style="position:absolute;left:-9999px">Your first name</label>
+<input id="name" maxlength="28" autocomplete="given-name" placeholder="Your name"><button class="btn gold" type="submit">Reveal my verse</button></form>
+<p class="note">Each name opens one of 36 verses. Your name stays on your phone.</p>
+</section>
+<section class="stage" id="stage" aria-live="polite">
+<div class="glow" aria-hidden="true"></div>
+<div class="frame"><canvas id="card" width="1080" height="1920" role="img" aria-label="Your verse card"></canvas></div>
+<div class="acts" id="acts"><button class="btn gold" id="share" type="button">Share to Story</button><button class="btn line" id="save" type="button">Save image</button><button class="btn line" id="copy" type="button">Copy link</button></div>
+<a class="read" id="read" href="/gita"></a>
+</section>
+</main>
+<section class="strip"><div><p><b>All 700 verses, in plain English.</b>With the Sanskrit, painted stories and comics. Out on iPhone 14 January.</p>
+<a href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913" onclick="ph('preorder_click',{place:'2027'})"><img src="/img/badge-preorder-app-store.svg" alt="Pre-order on the App Store" width="150" height="46"></a></div></section>
 <p class="foot">Plain English by Gita Gen. Paintings made with AI image tools.</p>
 <script>
-const VERSES = [["2.40", "On this path, no effort is ever wasted and nothing goes backwards. Even a little of this practice protects you from great fear."], ["2.47", "Do your work, but let go of how it turns out. Don't work only for the reward, and don't stop working either."], ["2.50", "A person with this clarity lets go of both good and bad results, here and now. So commit yourself to yoga. Yoga is skill in action."], ["2.14", "Heat and cold, pleasure and pain: they come from the senses touching the world. They come and they go. None of it lasts. Learn to bear it, Arjuna."], ["2.38", "Treat pleasure and pain, gain and loss, victory and defeat the same. Then engage in the fight, and you'll do no wrong."], ["3.8", "Do the work that is yours to do. Action is better than inaction. Without action, you couldn't even look after your own body."], ["3.21", "Whatever the best people do, others copy. Whatever standard they set, the world follows."], ["3.35", "Your own path, walked imperfectly, is better than someone else's walked perfectly. Better to fail at your own work than to live someone else's life."], ["4.36", "Even if you were the worst wrongdoer of all, you'd cross over every wrong on the raft of wisdom."], ["5.18", "The wise see with equal eyes a learned and humble scholar, a cow, an elephant, a dog, and a person society looks down on."], ["6.5", "Lift yourself up by your own effort. Don't put yourself down. You can be your own best friend, or your own worst enemy."], ["6.6", "For someone who has mastered themselves, the self is their friend. But for someone who hasn't, their own self acts like an enemy."], ["6.17", "For someone balanced in eating and resting, balanced in work, and balanced in sleeping and waking, yoga ends sorrow."], ["6.19", "Like a lamp in a windless place that doesn't flicker: that is the image of the yogi's controlled mind, joined in meditation."], ["6.26", "Wherever the restless, unsteady mind wanders off to, bring it back from there and settle it in the self."], ["6.32", "Someone who sees everyone's joy and sorrow as their own, Arjuna, is considered the highest yogi."], ["6.35", "Yes, the mind is restless and hard to hold still. But it can be steadied by practice, and by letting go."], ["6.40", "Arjuna, there's no loss for them, either in this world or the next. No one who does good, my friend, ever comes to a bad end."], ["7.7", "There is nothing higher than me, Arjuna. Everything here is strung on me like pearls on a thread."], ["9.22", "But people who think of me alone and worship me, always connected to me, I bring them what they lack and protect what they have."], ["9.26", "If someone offers me a leaf, a flower, a fruit or some water with love, I accept that gift of love from the one whose heart is pure."], ["9.31", "They quickly become good at heart and reach lasting peace. Arjuna, make this promise to the world: the one who loves me is never lost."], ["10.11", "Out of pure kindness for them, I live in their hearts and destroy the darkness born of not knowing, with the shining lamp of wisdom."], ["10.20", "I am the Self living in the heart of every being, Arjuna. I am their beginning, their middle and their end."], ["10.41", "Whatever is glorious, beautiful or mighty, know that it comes from just a spark of my splendour."], ["12.13", "The one who hates no being, who is friendly and kind, free from 'mine' and from ego, the same in pain and joy, and forgiving,"], ["12.8", "Fix your mind on me alone, and rest your understanding in me. Then you will live in me from now on. There's no doubt."], ["18.66", "Let go of all other duties and take refuge in me alone. I will free you from all wrongs. Don't grieve."], ["2.15", "The person who isn't thrown by pain or pleasure, who stays the same through both, is ready for freedom."], ["2.23", "Weapons can't cut it. Fire can't burn it. Water can't wet it. Wind can't dry it."], ["2.65", "In that calm, all sorrows come to an end. When the heart is calm, understanding quickly becomes steady."], ["3.19", "So always do the work that needs doing, without attachment. By working without attachment, a person reaches the highest."], ["4.38", "Nothing in this world purifies like wisdom. Someone perfected in yoga finds it in themselves, in time."], ["6.30", "Whoever sees me everywhere and sees everything in me, I'm never lost to them, and they're never lost to me."], ["11.49", "Don't be afraid or confused at seeing this terrible form of mine. Let go of fear, be glad at heart, and see my familiar form again."], ["18.78", "Wherever there is Krishna, the master of yoga, and wherever there is Arjuna, the archer, there will be good fortune, victory, wellbeing and sound guidance. That is my belief."]], BGS = ["hero-ghats", "sankalpa-himalayas", "hero-chariot-end", "m-night", "m-roots", "story-07", "story-05"];
+const VERSES = [["2.40", "On this path, no effort is ever wasted and nothing goes backwards. Even a little of this practice protects you from great fear."], ["2.47", "Do your work, but let go of how it turns out. Don't work only for the reward, and don't stop working either."], ["2.50", "A person with this clarity lets go of both good and bad results, here and now. So commit yourself to yoga. Yoga is skill in action."], ["2.14", "Heat and cold, pleasure and pain: they come from the senses touching the world. They come and they go. None of it lasts. Learn to bear it, Arjuna."], ["2.38", "Treat pleasure and pain, gain and loss, victory and defeat the same. Then engage in the fight, and you'll do no wrong."], ["3.8", "Do the work that is yours to do. Action is better than inaction. Without action, you couldn't even look after your own body."], ["3.21", "Whatever the best people do, others copy. Whatever standard they set, the world follows."], ["3.35", "Your own path, walked imperfectly, is better than someone else's walked perfectly. Better to fail at your own work than to live someone else's life."], ["4.36", "Even if you were the worst wrongdoer of all, you'd cross over every wrong on the raft of wisdom."], ["5.18", "The wise see with equal eyes a learned and humble scholar, a cow, an elephant, a dog, and a person society looks down on."], ["6.5", "Lift yourself up by your own effort. Don't put yourself down. You can be your own best friend, or your own worst enemy."], ["6.6", "For someone who has mastered themselves, the self is their friend. But for someone who hasn't, their own self acts like an enemy."], ["6.17", "For someone balanced in eating and resting, balanced in work, and balanced in sleeping and waking, yoga ends sorrow."], ["6.19", "Like a lamp in a windless place that doesn't flicker: that is the image of the yogi's controlled mind, joined in meditation."], ["6.26", "Wherever the restless, unsteady mind wanders off to, bring it back from there and settle it in the self."], ["6.32", "Someone who sees everyone's joy and sorrow as their own, Arjuna, is considered the highest yogi."], ["6.35", "Yes, the mind is restless and hard to hold still. But it can be steadied by practice, and by letting go."], ["6.40", "Arjuna, there's no loss for them, either in this world or the next. No one who does good, my friend, ever comes to a bad end."], ["7.7", "There is nothing higher than me, Arjuna. Everything here is strung on me like pearls on a thread."], ["9.22", "But people who think of me alone and worship me, always connected to me, I bring them what they lack and protect what they have."], ["9.26", "If someone offers me a leaf, a flower, a fruit or some water with love, I accept that gift of love from the one whose heart is pure."], ["9.31", "They quickly become good at heart and reach lasting peace. Arjuna, make this promise to the world: the one who loves me is never lost."], ["10.11", "Out of pure kindness for them, I live in their hearts and destroy the darkness born of not knowing, with the shining lamp of wisdom."], ["10.20", "I am the Self living in the heart of every being, Arjuna. I am their beginning, their middle and their end."], ["10.41", "Whatever is glorious, beautiful or mighty, know that it comes from just a spark of my splendour."], ["12.13", "The one who hates no being, who is friendly and kind, free from 'mine' and from ego, the same in pain and joy, and forgiving,"], ["12.8", "Fix your mind on me alone, and rest your understanding in me. Then you will live in me from now on. There's no doubt."], ["18.66", "Let go of all other duties and take refuge in me alone. I will free you from all wrongs. Don't grieve."], ["2.15", "The person who isn't thrown by pain or pleasure, who stays the same through both, is ready for freedom."], ["2.23", "Weapons can't cut it. Fire can't burn it. Water can't wet it. Wind can't dry it."], ["2.65", "In that calm, all sorrows come to an end. When the heart is calm, understanding quickly becomes steady."], ["3.19", "So always do the work that needs doing, without attachment. By working without attachment, a person reaches the highest."], ["4.38", "Nothing in this world purifies like wisdom. Someone perfected in yoga finds it in themselves, in time."], ["6.30", "Whoever sees me everywhere and sees everything in me, I'm never lost to them, and they're never lost to me."], ["11.49", "Don't be afraid or confused at seeing this terrible form of mine. Let go of fear, be glad at heart, and see my familiar form again."], ["18.78", "Wherever there is Krishna, the master of yoga, and wherever there is Arjuna, the archer, there will be good fortune, victory, wellbeing and sound guidance. That is my belief."]], BGS = ["sankalpa-himalayas", "hero-ghats", "hero-chariot-end", "m-night", "m-roots", "story-07", "story-05"];
 const $ = (s) => document.querySelector(s);
 function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function wrap(ctx,text,max){const w=text.split(' '),lines=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(ctx.measureText(t).width>max&&l){lines.push(l);l=x}else l=t}if(l)lines.push(l);return lines}
@@ -72,24 +112,28 @@ async function draw(name){
   const clean=name.trim().slice(0,28);
   const h=hash((clean.toLowerCase()||'friend')+'|2027');
   const [ref,text]=VERSES[h%VERSES.length]; const bg=BGS[(h>>>8)%BGS.length];
-  await document.fonts.load('40px Tiro'); await document.fonts.load('600 30px Hanken');
+  try{await Promise.race([Promise.all([document.fonts.load('40px Tiro'),document.fonts.load('600 30px Hanken')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const c=$('#card'),x=c.getContext('2d'),W=1080,H=1920; const im=await img(bg);
   const s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s; x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
-  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,14,28,.55)');g.addColorStop(.3,'rgba(10,14,28,.35)');g.addColorStop(.55,'rgba(10,14,28,.82)');g.addColorStop(1,'rgba(10,14,28,.96)');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.textAlign='center';x.fillStyle='#E2B25A';x.font='600 46px Hanken';x.fillText(clean?('A verse for '+clean):'A verse for you',W/2,220);
-  x.fillStyle='#fff';x.font='120px Tiro';x.fillText('2027',W/2,360);
-  let size=64,lines;for(;size>=40;size-=2){x.font=size+'px Tiro';lines=wrap(x,'\u201C'+text+'\u201D',860);if(lines.length*size*1.3<760)break}
-  const lh=size*1.3; let y=1180-(lines.length*lh)/2+size*0.4; x.fillStyle='#fff';
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(9,12,28,.72)');g.addColorStop(.28,'rgba(9,12,28,.30)');g.addColorStop(.5,'rgba(9,12,28,.80)');g.addColorStop(1,'rgba(9,12,28,.97)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(226,178,90,.55)';x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);
+  x.textAlign='center';
+  x.fillStyle='#E2B25A';x.font='600 34px Hanken';
+  const label=(clean?('A VERSE FOR '+clean.toUpperCase()):'A VERSE FOR YOU');
+  x.save();x.letterSpacing='8px';x.fillText(label,W/2,190);x.restore();
+  x.fillStyle='#fff';x.font='150px Tiro';x.fillText('2027',W/2,350);
+  x.fillStyle='#E2B25A';x.fillRect(W/2-40,410,80,2);
+  let size=66,lines;for(;size>=40;size-=2){x.font=size+'px Tiro';lines=wrap(x,'\u201C'+text+'\u201D',840);if(lines.length*size*1.32<740)break}
+  const lh=size*1.32; let y=1190-(lines.length*lh)/2+size*0.4; x.fillStyle='#fff';
   for(const l of lines){x.fillText(l,W/2,y);y+=lh}
-  x.fillStyle='rgba(255,255,255,.78)';x.font='italic 42px Tiro';x.fillText('Bhagavad Gita '+ref,W/2,y+52);
-  x.fillStyle='#E2B25A';x.font='54px Tiro';x.fillText('\u0917\u0940  Gita Gen',W/2,1690);
-  x.fillStyle='rgba(255,255,255,.8)';x.font='38px Hanken';x.fillText('Get yours at gitagen.com/2027',W/2,1762);
+  x.fillStyle='rgba(255,255,255,.75)';x.font='italic 40px Tiro';x.fillText('Bhagavad Gita '+ref,W/2,y+50);
+  x.fillStyle='#E2B25A';x.font='56px Tiro';x.fillText('\u0917\u0940  Gita Gen',W/2,1700);
+  x.fillStyle='rgba(255,255,255,.7)';x.font='34px Hanken';x.fillText('gitagen.com/2027',W/2,1760);
   current={ref,name:clean};
-  $('#read').href='/v/'+ref.replace('.','-'); $('#read').textContent='Read Gita '+ref+' and what it means';
-  $('#out').classList.add('on');
+  $('#read').href='/v/'+ref.replace('.','-'); $('#read').textContent='Read Gita '+ref+' and what it means \u2192';
 }
 function blob(){return new Promise(r=>$('#card').toBlob(r,'image/png'))}
-$('#go').addEventListener('submit',async(e)=>{e.preventDefault();await draw($('#name').value);ph('verse2027_made',{ref:current.ref,named:!!current.name});$('#out').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#go').addEventListener('submit',async(e)=>{e.preventDefault();await draw($('#name').value);$('#acts').classList.add('on');ph('verse2027_made',{ref:current.ref,named:!!current.name});if(innerWidth<860)$('#stage').scrollIntoView({behavior:'smooth',block:'center'})});
 $('#share').addEventListener('click',async()=>{const b=await blob();const f=new File([b],'my-gita-verse-2027.png',{type:'image/png'});
   const data={files:[f],title:'My Gita verse for 2027',text:'My Gita verse for 2027 is '+current.ref+'. Get yours: https://gitagen.com/2027'};
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share(data);ph('verse2027_share',{how:'native'});return}}catch(e){if(e.name==='AbortError')return}
@@ -97,5 +141,6 @@ $('#share').addEventListener('click',async()=>{const b=await blob();const f=new 
 $('#save').addEventListener('click',async()=>{dl(await blob());ph('verse2027_share',{how:'save'})});
 function dl(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-gita-verse-2027.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('My Gita verse for 2027 is '+current.ref+'. Get yours: https://gitagen.com/2027');$('#copy').textContent='Link copied';ph('verse2027_share',{how:'copy'})}catch(e){}});
+draw('');
 </script>
 </body></html>
