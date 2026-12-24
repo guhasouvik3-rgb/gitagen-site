@@ -1,9 +1,9 @@
-const SHA = 'd6ea0fc5888d2eb8c4d03b83f580f91fe784c86d';
+const SHA = 'fc37b4fa09d5c09768c5cf9712f42f0751765b97';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
 const TYPES = { html:'text/html; charset=utf-8', webp:'image/webp', jpg:'image/jpeg', png:'image/png', svg:'image/svg+xml', mp4:'video/mp4', txt:'text/plain; charset=utf-8', ico:'image/x-icon', xml:'application/xml; charset=utf-8' };
-const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/brand': '/brand.html', '/reset': '/reset.html', '/favicon.ico': '/favicon.ico', '/sitemap.xml': '/sitemap.xml' };
+const PAGES = { '/': '/index.html', '/privacy': '/privacy.html', '/support': '/support.html', '/brand': '/brand.html', '/reset': '/reset.html', '/favicon.ico': '/favicon.ico', '/sitemap.xml': '/sitemap.xml', '/2027': '/2027.html', '/play': '/play.html', '/real-or-fake': '/play.html', '/gita': '/gita.html' };
 
 // Verse narration lives in Workers KV (binding AUDIO), keyed "<voice>/<verse>.m4a".
 // Only the gitagen-app repo's own GitHub Actions can upload: each upload carries a GitHub OIDC token,
@@ -273,8 +273,11 @@ const FONTS = `@font-face{font-family:Tiro;font-style:normal;font-weight:400;fon
 async function versePage(env, ch, v) {
   const id = `${ch}.${v}`;
   const index = await loadIndex(env);
-  const verse = index && index.verses.find((x) => x.id === id);
-  if (!verse) return null;
+  const at = index ? index.verses.findIndex((x) => x.id === id) : -1;
+  if (at < 0) return null;
+  const verse = index.verses[at];
+  const prev = index.verses[at - 1], next = index.verses[at + 1];
+  const vlink = (x) => '/v/' + x.id.replace('.', '-');
   const art = ART[(ch * 7 + v) % ART.length];
   const first = verse.en.split(/(?<=[.!?])\s/)[0];
   const title = `Gita ${id}: ${first}`;
@@ -313,6 +316,8 @@ h1{font-family:Tiro,serif;font-weight:400;text-shadow:0 1px 14px rgba(0,0,0,.45)
 .btn:focus-visible,.logo:focus-visible{outline:2px solid #E2B25A;outline-offset:3px}
 .when{font-size:14px;color:rgba(255,255,255,.72)}
 .note{margin-top:18px;font-size:12px;color:rgba(255,255,255,.5)}
+.pn{margin-top:22px;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.pn a{color:#E2B25A;text-decoration:none;padding:8px 0}
 </style></head><body>
 <div class="art" role="img" aria-label="A painting of the Gita's world"></div>
 <main>
@@ -324,7 +329,9 @@ ${verse.sa ? `<p class="sa" lang="sa">${esc(verse.sa.replace(/[ ]*[।॥]+/g, '
 <p class="ref">Bhagavad Gita ${id} · Chapter ${ch}${verse.title ? `, ${esc(verse.title)}` : ''}</p>
 <div class="means"><span>What it means</span>${esc(verse.means)}</div>
 <div class="cta"><a class="btn" href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913">Pre-order free on iPhone</a><span class="when">Out on 14 January 2027. On Android? <a href="/#join" style="color:inherit">Get a beta invite</a>.</span></div>
-<p class="note">Plain English by Gita Gen. A draft under scholar review.</p>
+<nav class="pn" aria-label="More verses">${prev ? `<a href="${vlink(prev)}">&larr; ${prev.id}</a>` : '<span></span>'}<a href="/gita#ch${ch}">All 700 verses</a>${next ? `<a href="${vlink(next)}">${next.id} &rarr;</a>` : '<span></span>'}</nav>
+<p class="note">Plain English by Gita Gen. A draft under scholar review. <a href="/play" style="color:inherit">Play Real or Fake Gita?</a></p>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Bhagavad Gita', item: 'https://gitagen.com/gita' }, { '@type': 'ListItem', position: 2, name: 'Chapter ' + ch, item: 'https://gitagen.com/gita#ch' + ch }, { '@type': 'ListItem', position: 3, name: 'Verse ' + id }] }).replace(/</g, '\\u003c')}</script>
 </main></body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
 }
