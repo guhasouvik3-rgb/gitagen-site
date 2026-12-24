@@ -42,7 +42,7 @@ page = head('Bhagavad Gita in plain English: all 700 verses · Gita Gen',
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <div class="top"><a class="logo" href="/"><b>गी</b>Gita Gen</a><a href="/play" style="font-size:14px;color:#E2B25A">Play Real or Fake Gita?</a></div>
 <main><h1>The Bhagavad Gita in plain English</h1>
-<p class="sub">All 18 chapters and {total} verses, in modern English you can actually read, each with the Sanskrit and a short note on what it means. Tap any verse.</p>
+<p class="sub">All 18 chapters and every verse, in modern English you can actually read, each with the Sanskrit and a short note on what it means. Tap any verse.</p>
 <nav class="toc" aria-label="Chapters">{toc}</nav>
 {''.join(body)}
 {pre('gita')}</main>

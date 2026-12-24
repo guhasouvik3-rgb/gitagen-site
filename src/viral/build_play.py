@@ -36,7 +36,7 @@ h1{font-family:Tiro,serif;font-weight:400;font-size:clamp(32px,8.5vw,46px);line-
 JS = r"""
 const D = __DATA__;
 const $=(s)=>document.querySelector(s);
-const START=Date.UTC(2026,11,24);
+const START=Date.UTC(2026,11,23);
 const today=new Date(); const dayN=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-START)/864e5)+1;
 const N=Math.max(1,dayN);
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}

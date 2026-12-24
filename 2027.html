@@ -76,14 +76,14 @@ async function draw(name){
   const c=$('#card'),x=c.getContext('2d'),W=1080,H=1920; const im=await img(bg);
   const s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s; x.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,14,28,.55)');g.addColorStop(.3,'rgba(10,14,28,.35)');g.addColorStop(.55,'rgba(10,14,28,.82)');g.addColorStop(1,'rgba(10,14,28,.96)');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.textAlign='center';x.fillStyle='#E2B25A';x.font='600 34px Hanken';x.fillText(clean?('A verse for '+clean):'A verse for you',W/2,210);
-  x.fillStyle='#fff';x.font='92px Tiro';x.fillText('2027',W/2,330);
+  x.textAlign='center';x.fillStyle='#E2B25A';x.font='600 46px Hanken';x.fillText(clean?('A verse for '+clean):'A verse for you',W/2,220);
+  x.fillStyle='#fff';x.font='120px Tiro';x.fillText('2027',W/2,360);
   let size=64,lines;for(;size>=40;size-=2){x.font=size+'px Tiro';lines=wrap(x,'\u201C'+text+'\u201D',860);if(lines.length*size*1.3<760)break}
   const lh=size*1.3; let y=1180-(lines.length*lh)/2+size*0.4; x.fillStyle='#fff';
   for(const l of lines){x.fillText(l,W/2,y);y+=lh}
-  x.fillStyle='rgba(255,255,255,.78)';x.font='italic 36px Tiro';x.fillText('Bhagavad Gita '+ref,W/2,y+46);
-  x.fillStyle='#E2B25A';x.font='44px Tiro';x.fillText('\u0917\u0940  Gita Gen',W/2,1700);
-  x.fillStyle='rgba(255,255,255,.8)';x.font='30px Hanken';x.fillText('Get yours at gitagen.com/2027',W/2,1760);
+  x.fillStyle='rgba(255,255,255,.78)';x.font='italic 42px Tiro';x.fillText('Bhagavad Gita '+ref,W/2,y+52);
+  x.fillStyle='#E2B25A';x.font='54px Tiro';x.fillText('\u0917\u0940  Gita Gen',W/2,1690);
+  x.fillStyle='rgba(255,255,255,.8)';x.font='38px Hanken';x.fillText('Get yours at gitagen.com/2027',W/2,1762);
   current={ref,name:clean};
   $('#read').href='/v/'+ref.replace('.','-'); $('#read').textContent='Read Gita '+ref+' and what it means';
   $('#out').classList.add('on');
