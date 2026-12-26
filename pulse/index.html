@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gita Gen · Pulse</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf8ff; --ink: #1b1535; --ink2: #5d5878; --line: #e9e4f5; --card: #ffffff;
+  --saffron: #ff8a1f; --rose: #f0357a; --violet: #7b4dff; --teal: #10b5a5; --sky: #2f80ed; --flame: #ff4d3d;
+  --good: #0f9f6e; --bad: #e0435a;
+  --display: 'Bricolage Grotesque', system-ui, sans-serif; --body: 'Figtree', system-ui, sans-serif;
+  --r: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20vh -10vw auto -10vw; height: 80vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 50% at 15% 30%, #ffd9b8 0%, transparent 70%), radial-gradient(35% 45% at 55% 10%, #ffd0e4 0%, transparent 70%), radial-gradient(35% 50% at 90% 30%, #dcd2ff 0%, transparent 70%); filter: blur(20px); opacity: .9; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 28px 64px; display: grid; gap: 28px; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums lining-nums; font-weight: 600; letter-spacing: -0.02em; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.mark { width: 34px; height: 34px; border-radius: 11px; background: conic-gradient(from 200deg, var(--saffron), var(--rose), var(--violet), var(--saffron)); display: grid; place-items: center; color: #fff; font-size: 17px; box-shadow: 0 6px 18px -6px rgba(240,53,122,.55); }
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); background: rgba(255,255,255,.7); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(15,159,110,.5); }
+@media (prefers-reduced-motion: no-preference) { .live i { animation: ping 2.4s infinite; } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(15,159,110,.45); } 70% { box-shadow: 0 0 0 9px rgba(15,159,110,0); } 100% { box-shadow: 0 0 0 0 rgba(15,159,110,0); } }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; }
+.sun { position: relative; overflow: hidden; border-radius: 28px; color: #fff; padding: 30px 32px; min-height: 330px; display: grid; align-content: space-between; gap: 18px;
+  background: radial-gradient(70% 90% at 100% 0%, #b48cff 0%, transparent 60%), radial-gradient(60% 80% at 0% 100%, #ffb347 0%, transparent 60%), linear-gradient(135deg, #ff7a2f 0%, #f0357a 55%, #7b4dff 100%);
+  box-shadow: 0 24px 60px -28px rgba(123,77,255,.6); }
+.sun::after { content: ""; position: absolute; inset: 0; background: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.6), transparent), radial-gradient(1.5px 1.5px at 85% 60%, rgba(255,255,255,.5), transparent); pointer-events: none; }
+.sun h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; max-width: 22ch; position: relative; z-index: 1; }
+.sun h1 b { font-weight: 800; }
+.sun .countrow { display: flex; align-items: end; justify-content: space-between; gap: 18px; position: relative; z-index: 1; flex-wrap: wrap; }
+.count { display: grid; gap: 2px; }
+.count .num { font-size: clamp(64px, 8vw, 104px); line-height: .85; font-weight: 800; }
+.count span:last-child { font-size: 15px; opacity: .92; }
+.arc { width: 190px; max-width: 46%; }
+.arc svg { display: block; width: 100%; height: auto; }
+
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 18px 14px; display: grid; gap: 4px; position: relative; overflow: hidden; box-shadow: 0 10px 30px -22px rgba(27,21,53,.35); }
+.kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+.kpi .lab { font-size: 13px; color: var(--ink2); display: flex; justify-content: space-between; gap: 8px; }
+.kpi .num { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.05; }
+.kpi small { font-size: 12.5px; color: var(--ink2); }
+.kpi .spark { height: 34px; margin-top: 4px; }
+.kpi .spark svg { display: block; width: 100%; height: 100%; }
+.chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip.up { color: var(--good); background: #e2f6ee; } .chip.down { color: var(--bad); background: #fde6ea; } .chip.flat { color: var(--ink2); background: #f0edf7; }
+
+/* Panels */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; display: grid; gap: 16px; align-content: start; box-shadow: 0 10px 30px -24px rgba(27,21,53,.35); min-width: 0; }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ph h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.015em; }
+.ph p { margin: 0; font-size: 13px; color: var(--ink2); }
+.note { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+
+/* Reach */
+.reach { display: grid; }
+.rr { display: grid; grid-template-columns: minmax(150px, 1.3fr) 80px minmax(160px, 2fr) 160px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.rr.hd { border-top: 0; padding: 0 0 6px; font-size: 12px; color: var(--ink2); }
+.rr.sub { padding: 7px 0; border-top: 1px dashed var(--line); }
+.pn { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15.5px; min-width: 0; }
+.pn .dot { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; flex: none; font-family: var(--display); }
+.pn small { font-weight: 400; color: var(--ink2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr.sub .pn { font-weight: 500; font-size: 14px; padding-left: 38px; }
+.fol { font-size: 22px; }
+.rr.sub .fol { font-size: 17px; font-weight: 500; }
+.bar { display: grid; gap: 6px; }
+.bar .v { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--ink2); }
+.bar .v b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.track { height: 8px; border-radius: 99px; background: #f1edf9; overflow: hidden; }
+.rr.sub .track { height: 5px; }
+.track > div { height: 100%; border-radius: 99px; width: 0; }
+@media (prefers-reduced-motion: no-preference) { .track > div { transition: width 900ms cubic-bezier(.2,.8,.2,1); } }
+.wk { display: grid; gap: 3px; justify-items: start; font-size: 13px; }
+.wk b { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 14px; }
+.na { font-size: 13px; color: var(--ink2); }
+
+/* Charts */
+.chart { position: relative; min-height: 240px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.legend button i { width: 10px; height: 10px; border-radius: 3px; }
+.legend button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.legend button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.tip { position: absolute; pointer-events: none; background: rgba(27,21,53,.94); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; min-width: 160px; z-index: 3; box-shadow: 0 12px 28px -12px rgba(27,21,53,.5); }
+.tip .t { opacity: .7; margin-bottom: 6px; }
+.tip .r { display: flex; justify-content: space-between; gap: 14px; font-variant-numeric: tabular-nums; }
+.tip .r.tot { border-top: 1px solid rgba(255,255,255,.2); margin-top: 5px; padding-top: 5px; font-weight: 600; }
+.axis text { fill: var(--ink2); font-size: 11px; font-family: var(--body); }
+.axis path, .axis line { stroke: #ddd6ee; }
+.gridl line { stroke: #f0ecf8; } .gridl path { display: none; }
+
+/* App + revenue tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.tile { border-radius: 16px; padding: 14px 14px 12px; background: var(--tint); display: grid; gap: 2px; }
+.tile span:first-child { font-size: 12.5px; color: var(--ink2); }
+.tile .num { font-size: 30px; line-height: 1.05; }
+.tile small { font-size: 11.5px; color: var(--ink2); }
+.key { display: flex; gap: 14px; font-size: 13px; color: var(--ink2); flex-wrap: wrap; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 10px; height: 10px; border-radius: 3px; }
+.split { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: #f1edf9; }
+.split > div { height: 100%; }
+.foot { font-size: 12.5px; color: var(--ink2); text-align: center; line-height: 1.6; }
+.foot details { display: inline-block; text-align: left; max-width: 760px; }
+.foot summary { cursor: pointer; }
+
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .wrap { padding: 18px 14px 48px; gap: 18px; }
+  .sun { padding: 24px 22px; min-height: 0; }
+  .kpis { gap: 10px; }
+  .kpi { padding: 14px 14px 10px; }
+  .panel { padding: 18px 16px; }
+  .rr { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 14px; }
+  .rr > .bar { grid-column: 1 / -1; grid-row: 2; }
+  .rr > .wk { justify-items: end; }
+  .rr > .na { grid-column: 1 / -1; grid-row: 2; }
+  .fol { font-size: 18px; }
+  .rr.hd { display: none; }
+  .rr.sub .pn { padding-left: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">ॐ</span>Gita Gen · Pulse</div>
+    <div class="live"><i></i><span id="updated">Loading…</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="sun">
+      <h1 id="take">Reading today's numbers…</h1>
+      <div class="countrow">
+        <div class="count"><span class="num" id="days">—</span><span id="days-lab">days to launch · 14 Jan</span></div>
+        <div class="arc" id="arc" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi" style="--c: linear-gradient(90deg, var(--rose), var(--violet))"><div class="lab"><span>Followers</span></div><span class="num" id="k-fol">—</span><small>All platforms</small></div>
+      <div class="kpi" style="--c: linear-gradient(90deg, var(--saffron), var(--rose))"><div class="lab"><span>Views, 28 days</span><span class="chip" id="k-views-ch"></span></div><span class="num" id="k-views">—</span><div class="spark" id="k-views-sp"></div></div>
+      <div class="kpi" style="--c: linear-gradient(90deg, var(--teal), var(--sky))"><div class="lab"><span>Real users</span><span class="chip" id="k-users-ch"></span></div><span class="num" id="k-users">—</span><div class="spark" id="k-users-sp"></div></div>
+      <div class="kpi" style="--c: linear-gradient(90deg, var(--violet), var(--sky))"><div class="lab"><span>MRR</span></div><span class="num" id="k-mrr">—</span><small id="k-mrr-s">—</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>Reach</h2><p>Ranked by views in the last 28 days · last 7 days vs the 7 before</p></div>
+    <div class="reach" id="reach">
+      <div class="rr hd"><span>Platform or account</span><span>Followers</span><span>Views, 28 days</span><span>Last 7 days</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><h2>Daily views</h2><p>Stacked by platform. Tap a name to bring it forward</p></div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="views-chart"></div>
+    <p class="note">Facebook counts Page views, Threads counts profile views, the others count post and video views. YouTube views arrive about 2 days late.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="ph"><h2>App</h2><p>Real users only</p></div>
+      <div class="tiles">
+        <div class="tile" style="--tint:#eef3ff"><span>iPhone</span><span class="num" id="a-ios">—</span></div>
+        <div class="tile" style="--tint:#fff1e4"><span>Android</span><span class="num" id="a-and">—</span></div>
+        <div class="tile" style="--tint:#e6f7f4"><span>Active, 7 days</span><span class="num" id="a-act">—</span></div>
+        <div class="tile" style="--tint:#f3edff"><span>New, 7 days</span><span class="num" id="a-new">—</span><small id="a-new-s"></small></div>
+      </div>
+      <div class="split" id="a-split" role="img" aria-label="Share of real users on iPhone and Android"></div>
+      <div class="key"><span>New real users per day</span><span><i style="background:var(--sky)"></i>iPhone</span><span><i style="background:var(--saffron)"></i>Android</span></div>
+      <div class="chart" id="installs-chart" style="min-height:200px"></div>
+      <p class="note" id="a-note">Leaves out test devices, the Play testing-service phones and the 4 friends invited by hand.</p>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Revenue</h2><p id="r-date">RevenueCat</p></div>
+      <div class="tiles">
+        <div class="tile" style="--tint:#f3edff"><span>MRR</span><span class="num" id="r-mrr">—</span></div>
+        <div class="tile" style="--tint:#ffeef4"><span>ARR</span><span class="num" id="r-arr">—</span><small>MRR × 12</small></div>
+        <div class="tile" style="--tint:#fff1e4"><span>Total revenue</span><span class="num" id="r-tot">—</span><small>Before store fees</small></div>
+        <div class="tile" style="--tint:#eef3ff"><span>Last 28 days</span><span class="num" id="r-28">—</span></div>
+        <div class="tile" style="--tint:#e6f7f4"><span>Paying</span><span class="num" id="r-pay">—</span></div>
+        <div class="tile" style="--tint:#fff7dd"><span>Trials</span><span class="num" id="r-tri">—</span></div>
+        <div class="tile" style="--tint:#f1edf9"><span>New customers</span><span class="num" id="r-new">—</span><small>Last 28 days</small></div>
+      </div>
+      <p class="note">Production purchases only, read once a day.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <details>
+      <summary>What each number means</summary>
+      <p>Followers: TikTok and Instagram (4 accounts each, the founder's personal Instagram left out), the Facebook Page, YouTube subscribers and Threads. Views: TikTok video views, Instagram views, Facebook Page views, YouTube channel views and Threads profile views. Windsor reports TikTok views only for the GitaGen account so far, so the other three TikTok accounts show followers but no views. Real users: devices that opened the app, without test devices, the Play testing-service phones and 4 invited friends. "Last 7 days" counts today and the 6 days before. Revenue: RevenueCat production numbers. Data refreshes every hour; the page re-reads it every 5 minutes while open.</p>
+    </details>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const srcs = location.hostname === '127.0.0.1' ? ['d3.min.js'] : ['https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js', 'https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js'];
+  const next = () => { const u = srcs.shift(); if (!u) { document.getElementById('take').textContent = 'The charts didn\u2019t load. Check the connection and reload.'; return; } const sc = document.createElement('script'); sc.src = u; sc.onload = () => window.startPulse(); sc.onerror = next; document.head.append(sc); };
+  addEventListener('DOMContentLoaded', next);
+})();
+</script>
+<script>
+window.startPulse = function () {
+const LAUNCH = '2027-01-14', FIRST = '2026-12-13', FRIENDS = {iOS: 3, Android: 1};
+const PLAT = [
+  {key: 'tiktok', name: 'TikTok', letter: 'T', field: 'video_views', color: '#10b5a5', accounts: true},
+  {key: 'instagram', name: 'Instagram', letter: 'I', field: 'views', color: '#f0357a', accounts: true},
+  {key: 'facebook', name: 'Facebook', letter: 'F', field: 'page_impressions', color: '#2f80ed', note: 'Page'},
+  {key: 'youtube', name: 'YouTube', letter: 'Y', field: 'views', color: '#ff4d3d', note: 'subscribers'},
+  {key: 'threads', name: 'Threads', letter: '@', field: 'profile_views', color: '#7b4dff', note: 'profile views'}
+];
+const NAME = {'GitaGen': 'GitaGen', 'gitagenapp': 'GitaGen', 'Gita Daily': 'Gita Daily', 'gitadaily.365': 'Gita Daily', 'Ask the Gita': 'Ask the Gita', 'whatthegitasays': 'What the Gita says', 'Gita Gen Z': 'Gita Gen Z', 'gitagen.z': 'Gita Gen Z'};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (id) => document.getElementById(id);
+const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+const fmt = (v) => { const x = n(v); return x >= 100000 ? d3.format('.3~s')(x) : d3.format(',')(Math.round(x)); };
+const usd = (v) => '$' + d3.format(',.0f')(n(v));
+const pct = (v) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)) + '%';
+const day = (off) => d3.timeFormat('%Y-%m-%d')(d3.timeDay.offset(d3.timeDay(new Date()), -off));
+const win = (rows, f, from, to, dk = 'date') => d3.sum(rows.filter((r) => r[dk] >= day(from) && r[dk] <= day(to)), (r) => n(r[f]));
+const change = (a, b) => b > 0 ? 100 * (a - b) / b : null;
+const latestPer = (rows, f) => d3.sum(Array.from(d3.group(rows.filter((r) => n(r[f]) > 0), (r) => r.account_name || '').values()), (rs) => n(rs.slice().sort((a, b) => a.date.localeCompare(b.date)).pop()[f]));
+const latest = (rows, f) => { const v = rows.slice().sort((a, b) => a.date.localeCompare(b.date)).map((r) => n(r[f])).filter((x) => x > 0); return v.length ? v[v.length - 1] : 0; };
+const byDate = (rows, f) => Array.from(d3.rollup(rows, (rs) => d3.sum(rs, (r) => n(r[f])), (r) => r.date)).sort((a, b) => a[0].localeCompare(b[0]));
+const trimDates = (dates, has) => { const i = dates.findIndex(has); return i > 0 ? dates.slice(Math.max(0, i - 1)) : dates; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function countUp(node, value, format) {
+  if (reduce) { node.textContent = format(value); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); node.textContent = format(value * e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function chip(node, v) { node.textContent = v == null ? 'new' : pct(v) + ' wk'; node.className = 'chip ' + (v == null ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat'); }
+function spark(node, vals, color) {
+  const w = node.clientWidth || 200, h = node.clientHeight || 34;
+  const x = d3.scaleLinear().domain([0, Math.max(1, vals.length - 1)]).range([0, w]);
+  const y = d3.scaleLinear().domain([0, d3.max(vals) || 1]).range([h - 2, 2]);
+  const id = 'g' + Math.random().toString(36).slice(2);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('preserveAspectRatio', 'none');
+  const g = svg.append('defs').append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  g.append('stop').attr('offset', '0%').attr('stop-color', color).attr('stop-opacity', .35); g.append('stop').attr('offset', '100%').attr('stop-color', color).attr('stop-opacity', 0);
+  svg.append('path').attr('d', d3.area().x((v, i) => x(i)).y0(h).y1((v) => y(v))(vals)).attr('fill', `url(#${id})`);
+  svg.append('path').attr('d', d3.line().x((v, i) => x(i)).y((v) => y(v))(vals)).attr('fill', 'none').attr('stroke', color).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+  node.replaceChildren(svg.node());
+}
+
+function compute(D) {
+  const plats = PLAT.map((p) => {
+    const rows = D[p.key] || [];
+    let followers = 0;
+    if (p.key === 'tiktok') followers = latestPer(rows, 'total_followers_count');
+    else if (p.key === 'instagram') followers = latestPer(rows, 'followers_count');
+    else if (p.key === 'facebook') followers = latest(rows, 'page_follows');
+    else if (p.key === 'youtube') followers = latest(rows, 'subscriber_count');
+    else followers = latest(rows, 'profile_followers_count');
+    const accounts = p.accounts ? Array.from(d3.group(rows, (r) => r.account_name || '')).map(([acc, rs]) => ({account: NAME[acc] || acc, handle: p.key === 'instagram' ? '@' + acc : acc, followers: latestPer(rs, p.key === 'tiktok' ? 'total_followers_count' : 'followers_count'), v28: d3.sum(rs, (r) => n(r[p.field])), v7: win(rs, p.field, 6, 0), p7: win(rs, p.field, 13, 7)})).sort((a, b) => b.v28 - a.v28 || b.followers - a.followers) : [];
+    return {...p, rows, ok: rows.length > 0, followers, v28: d3.sum(rows, (r) => n(r[p.field])), v7: win(rows, p.field, 6, 0), p7: win(rows, p.field, 13, 7), accounts};
+  });
+  const app = D.app || [];
+  const tot = (p, f) => d3.sum(app.filter((r) => r.kind === 'total' && r.platform === p), (r) => n(r[f]));
+  const ios = Math.max(0, tot('iOS', 'installs') - FRIENDS.iOS), android = Math.max(0, tot('Android', 'installs') - FRIENDS.Android);
+  const days = app.filter((r) => r.kind === 'day');
+  return {plats, app: {ios, android, users: ios + android, testers: tot('iOS', 'testers') + tot('Android', 'testers'), active: Math.max(0, tot('iOS', 'active_7d') + tot('Android', 'active_7d') - FRIENDS.iOS - FRIENDS.Android), new7: win(days, 'installs', 6, 0, 'day'), prev7: win(days, 'installs', 13, 7, 'day'), days}, rev: D.revenue || {}};
+}
+
+function renderHero(C, D) {
+  const P = C.plats;
+  const followers = d3.sum(P, (p) => p.followers), v28 = d3.sum(P, (p) => p.v28), v7 = d3.sum(P, (p) => p.v7), p7 = d3.sum(P, (p) => p.p7);
+  const ch = change(v7, p7), lead = P.slice().sort((a, b) => b.v7 - a.v7)[0];
+  const take = $('take'); take.replaceChildren();
+  const b = (t) => el('b', null, t);
+  take.append('Views ', b(ch == null ? 'just started' : ch >= 0 ? `up ${Math.round(ch)}%` : `down ${Math.abs(Math.round(ch))}%`), ' this week, ', b(fmt(v7)), ' in 7 days. ', b(lead ? lead.name : '—'), ' leads, and ', b(fmt(C.app.new7)), ' new real users joined.');
+  countUp($('k-fol'), followers, fmt);
+  countUp($('k-views'), v28, fmt); chip($('k-views-ch'), ch);
+  countUp($('k-users'), C.app.users, fmt); chip($('k-users-ch'), change(C.app.new7, C.app.prev7));
+  $('k-mrr').textContent = usd(C.rev.mrr); $('k-mrr-s').textContent = `${fmt(C.rev.active_trials)} trials · ${fmt(C.rev.active_subscriptions)} paying`;
+  const dates = d3.range(27, -1, -1).map(day);
+  const allViews = new Map(); for (const p of P) for (const [d, v] of byDate(p.rows, p.field)) allViews.set(d, (allViews.get(d) || 0) + v);
+  spark($('k-views-sp'), dates.map((d) => allViews.get(d) || 0), '#ff6a3d');
+  let cum = Math.max(0, C.app.users - d3.sum(C.app.days.filter((r) => r.day >= dates[0]), (r) => n(r.installs)));
+  spark($('k-users-sp'), dates.map((d) => (cum += d3.sum(C.app.days.filter((r) => r.day === d), (r) => n(r.installs)))), '#10b5a5');
+  const at = new Date(D.at);
+  $('updated').textContent = 'Updated ' + d3.timeFormat('%-d %b, %-I:%M %p')(at);
+}
+
+function renderCountdown() {
+  const left = Math.ceil((new Date(LAUNCH + 'T00:00:00-07:00') - new Date()) / 864e5);
+  $('days').textContent = left > 0 ? left : 'Live';
+  $('days-lab').textContent = left > 1 ? 'days to launch · 14 Jan' : left === 1 ? 'day to launch · 14 Jan' : 'on the App Store';
+  const p = Math.max(0, Math.min(1, (new Date() - new Date(FIRST + 'T00:00:00-07:00')) / (new Date(LAUNCH + 'T00:00:00-07:00') - new Date(FIRST + 'T00:00:00-07:00'))));
+  const w = 200, h = 120, r = 82, cx = 100, cy = 108;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${w} ${h}`);
+  const a = d3.arc().innerRadius(r - 9).outerRadius(r).cornerRadius(5);
+  svg.append('path').attr('transform', `translate(${cx},${cy})`).attr('d', a({startAngle: -Math.PI / 2, endAngle: Math.PI / 2})).attr('fill', 'rgba(255,255,255,.25)');
+  const fg = svg.append('path').attr('transform', `translate(${cx},${cy})`).attr('fill', '#fff');
+  const end = -Math.PI / 2 + Math.PI * p;
+  if (reduce) fg.attr('d', a({startAngle: -Math.PI / 2, endAngle: end}));
+  else fg.transition().duration(1200).ease(d3.easeCubicOut).attrTween('d', () => (t) => a({startAngle: -Math.PI / 2, endAngle: -Math.PI / 2 + (end + Math.PI / 2) * t}));
+  const sx = cx + (r - 4.5) * Math.cos(end - Math.PI / 2), sy = cy + (r - 4.5) * Math.sin(end - Math.PI / 2);
+  svg.append('circle').attr('cx', sx).attr('cy', sy).attr('r', 9).attr('fill', '#ffd27a').attr('stroke', '#fff').attr('stroke-width', 3);
+  svg.append('text').attr('x', cx).attr('y', cy - 14).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-family', 'Bricolage Grotesque').attr('font-weight', 700).attr('font-size', 22).text(Math.round(p * 100) + '%');
+  svg.append('text').attr('x', cx).attr('y', cy + 2).attr('text-anchor', 'middle').attr('fill', 'rgba(255,255,255,.85)').attr('font-size', 11).text('of the way to launch');
+  $('arc').replaceChildren(svg.node());
+}
+
+function renderReach(C) {
+  const box = $('reach'); box.querySelectorAll('.rr:not(.hd)').forEach((e) => e.remove());
+  const P = C.plats.slice().sort((a, b) => b.v28 - a.v28);
+  const max = d3.max(P, (p) => p.v28) || 1, total = d3.sum(P, (p) => p.v28) || 1;
+  const accMax = d3.max(P.flatMap((p) => p.accounts), (a) => a.v28) || 1;
+  const fills = [];
+  const wk = (v7, p7) => { const w = el('div', 'wk'); w.append(el('b', null, fmt(v7))); const c = change(v7, p7); const s = el('span', 'chip ' + (c == null ? 'flat' : c > 0 ? 'up' : c < 0 ? 'down' : 'flat'), c == null ? (v7 > 0 ? 'new' : 'no views') : pct(c) + ' vs week before'); w.append(s); return w; };
+  const bar = (v, scale, color, share) => { const b = el('div', 'bar'); const t = el('div', 'v'); t.append(el('b', null, fmt(v))); if (share != null) t.append(el('span', null, share + '% of views')); const tr = el('div', 'track'); const f = el('div'); f.style.background = color; tr.append(f); fills.push([f, 100 * v / scale]); b.append(t, tr); return b; };
+  for (const p of P) {
+    const row = el('div', 'rr');
+    const nm = el('span', 'pn'); const dot = el('span', 'dot', p.letter); dot.style.background = p.color; nm.append(dot, el('span', null, p.name)); if (p.note) nm.append(el('small', null, p.note));
+    if (!p.ok) { row.append(nm, el('span', 'num fol', '—'), el('span', 'na', 'No data this hour'), el('span')); box.append(row); continue; }
+    row.append(nm, el('span', 'num fol', fmt(p.followers)), bar(p.v28, max, p.color, Math.round(100 * p.v28 / total)), wk(p.v7, p.p7));
+    box.append(row);
+    for (const a of p.accounts) {
+      const s = el('div', 'rr sub');
+      const an = el('span', 'pn'); an.append(el('span', null, a.account)); if (a.handle !== a.account) an.append(el('small', null, a.handle));
+      if (p.key === 'tiktok' && !a.v28) s.append(an, el('span', 'num fol', fmt(a.followers)), el('span', 'na', 'Views not reported by Windsor'), el('span'));
+      else s.append(an, el('span', 'num fol', fmt(a.followers)), bar(a.v28, accMax, p.color, null), wk(a.v7, a.p7));
+      box.append(s);
+    }
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => fills.forEach(([f, w]) => { f.style.width = w.toFixed(1) + '%'; })));
+}
+
+const picked = new Set();
+function renderLegend(C) {
+  $('legend').replaceChildren(...C.plats.filter((p) => p.ok).map((p) => {
+    const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', picked.has(p.name));
+    const i = el('i'); i.style.background = p.color; b.append(i, p.name);
+    b.onclick = () => { picked.has(p.name) ? picked.delete(p.name) : picked.add(p.name); renderLegend(C); renderViews(C); };
+    return b;
+  }));
+}
+function renderViews(C) {
+  const box = $('views-chart'); const P = C.plats.filter((p) => p.ok);
+  let dates = d3.range(27, -1, -1).map(day);
+  const vals = new Map(P.map((p) => [p.name, new Map(byDate(p.rows, p.field))]));
+  const keys = P.map((p) => p.name), color = new Map(P.map((p) => [p.name, p.color]));
+  dates = trimDates(dates, (d) => keys.some((k) => vals.get(k).get(d)));
+  const rows = dates.map((d) => { const o = {date: d}; for (const k of keys) o[k] = vals.get(k).get(d) || 0; return o; });
+  const stack = d3.stack().keys(keys)(rows);
+  const parse = (s) => new Date(s + 'T00:00:00Z');
+  const w = box.clientWidth || 700, h = 250, m = {t: 10, r: 4, b: 26, l: 40};
+  const x = d3.scaleBand().domain(dates).range([m.l, w - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => d3.sum(keys, (k) => r[k])) || 1]).nice().range([h - m.b, m.t]);
+  const svg = d3.create('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', 'Daily views over the last 28 days, stacked by platform');
+  svg.append('g').attr('class', 'gridl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+  const every = Math.ceil(dates.length / Math.max(2, Math.floor(w / 80)));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(dates.filter((_, i) => (dates.length - 1 - i) % every === 0)).tickFormat((s) => d3.utcFormat('%-d %b')(parse(s))).tickSizeOuter(0));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')).tickSizeOuter(0));
+  const any = picked.size > 0;
+  stack.forEach((layer, li) => {
+    const on = !any || picked.has(layer.key);
+    const g = svg.append('g').style('fill', color.get(layer.key)).style('opacity', on ? 1 : 0.15);
+    const rects = g.selectAll('rect').data(layer).join('rect').attr('x', (p) => x(p.data.date)).attr('width', x.bandwidth()).attr('rx', li === stack.length - 1 ? 3 : 0);
+    if (reduce) rects.attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+    else rects.attr('y', h - m.b).attr('height', 0).transition().duration(700).delay((p, i) => i * 14).ease(d3.easeCubicOut).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+  });
+  const tip = el('div', 'tip'); tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', h - m.t - m.b).attr('fill', 'transparent')
+    .on('pointerenter', (ev, r) => {
+      tip.replaceChildren(el('div', 't', d3.utcFormat('%a %-d %b')(parse(r.date))));
+      for (const k of keys.slice().sort((a, b) => r[b] - r[a])) { const row = el('div', 'r'); const a = el('span', null, k); a.style.color = d3.color(color.get(k)).brighter(.8); row.append(a, el('span', null, fmt(r[k]))); tip.append(row); }
+      const t = el('div', 'r tot'); t.append(el('span', null, 'Total'), el('span', null, fmt(d3.sum(keys, (k) => r[k])))); tip.append(t);
+      tip.hidden = false; const cx = x(r.date) + x.bandwidth() / 2; tip.style.left = Math.max(0, cx > w / 2 ? cx - 184 : cx + 12) + 'px'; tip.style.top = m.t + 'px';
+    }).on('pointerleave', () => { tip.hidden = true; });
+  box.replaceChildren(svg.node(), tip);
+}
+
+function renderApp(C) {
+  const A = C.app;
+  countUp($('a-ios'), A.ios, fmt); countUp($('a-and'), A.android, fmt); countUp($('a-act'), A.active, fmt); countUp($('a-new'), A.new7, fmt);
+  $('a-new-s').textContent = fmt(A.prev7) + ' the week before';
+  const s = $('a-split'); const i = el('div'), a = el('div'); i.style.background = 'var(--sky)'; a.style.background = 'var(--saffron)';
+  const tot = A.ios + A.android || 1; i.style.width = (100 * A.ios / tot) + '%'; a.style.width = (100 * A.android / tot) + '%'; s.replaceChildren(i, a);
+  $('a-note').textContent = `Leaves out test devices, the ${fmt(A.testers)} Play testing-service phones (Android, Singapore and Malaysia) and the 4 friends invited by hand (3 iPhone, 1 Android).`;
+  const box = $('installs-chart'); const parse = (d) => new Date(d + 'T00:00:00Z');
+  const dates = trimDates(d3.range(27, -1, -1).map(day), (d) => A.days.some((r) => r.day === d));
+  const rows = dates.map((d) => ({d, iOS: d3.sum(A.days.filter((r) => r.day === d && r.platform === 'iOS'), (r) => n(r.installs)), Android: d3.sum(A.days.filter((r) => r.day === d && r.platform === 'Android'), (r) => n(r.installs))}));
+  const st = d3.stack().keys(['iOS', 'Android'])(rows);
+  const w = box.clientWidth || 500, h = 200, m = {t: 10, r: 4, b: 26, l: 26};
+  const x = d3.scaleBand().domain(dates).range([m.l, w - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.iOS + r.Android) || 1]).nice().range([h - m.b, m.t]);
+  const svg = d3.create('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', 'New real users per day, iPhone and Android, last 28 days');
+  svg.append('g').attr('class', 'gridl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)).tickFormat(''));
+  const every = Math.ceil(dates.length / Math.max(2, Math.floor(w / 70)));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(dates.filter((_, i) => (dates.length - 1 - i) % every === 0)).tickFormat((s) => d3.utcFormat('%-d %b')(parse(s))).tickSizeOuter(0));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('d')).tickSizeOuter(0));
+  const tip = el('div', 'tip'); tip.hidden = true;
+  st.forEach((layer, li) => {
+    svg.append('g').attr('fill', li ? '#ff8a1f' : '#2f80ed').selectAll('rect').data(layer).join('rect').attr('x', (p) => x(p.data.d)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1]))).attr('rx', 2)
+      .on('pointerenter', (ev, p) => { tip.replaceChildren(el('div', 't', d3.utcFormat('%a %-d %b')(parse(p.data.d)))); for (const k of ['iOS', 'Android']) { const r = el('div', 'r'); r.append(el('span', null, k === 'iOS' ? 'iPhone' : 'Android'), el('span', null, p.data[k])); tip.append(r); } tip.hidden = false; tip.style.left = Math.max(0, Math.min(x(p.data.d) + x.bandwidth() + 6, w - 170)) + 'px'; tip.style.top = m.t + 'px'; })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+  box.replaceChildren(svg.node(), tip);
+}
+
+function renderRev(C) {
+  const R = C.rev;
+  $('r-date').textContent = R.date ? 'RevenueCat, read ' + d3.utcFormat('%-d %b')(new Date(R.date + 'T00:00:00Z')) : 'RevenueCat';
+  $('r-mrr').textContent = usd(R.mrr); $('r-arr').textContent = usd(n(R.mrr) * 12); $('r-tot').textContent = usd(R.total_revenue); $('r-28').textContent = usd(R.revenue_28d);
+  $('r-pay').textContent = fmt(R.active_subscriptions); $('r-tri').textContent = fmt(R.active_trials); $('r-new').textContent = fmt(R.new_customers_28d);
+}
+
+let C = null, DD = null;
+const SRC = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/main/pulse/data.json?t=' + Math.floor(Date.now() / 300000);
+fetch(location.hostname === "127.0.0.1" ? "data.json" : SRC, {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((D) => {
+  DD = D; C = compute(D);
+  renderHero(C, D); renderReach(C); renderLegend(C); renderViews(C); renderApp(C); renderRev(C);
+}).catch(() => { $('take').textContent = 'The numbers didn\u2019t load. Try again in a minute.'; $('updated').textContent = 'Offline'; });
+renderCountdown();
+setInterval(() => location.reload(), 300000);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (C) { renderViews(C); renderApp(C); spark($('k-views-sp'), [], '#ff6a3d'); renderHero(C, DD); } }, 200); });
+};
+</script>
+</body>
+</html>
