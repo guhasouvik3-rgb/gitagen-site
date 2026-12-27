@@ -1,4 +1,4 @@
-const SHA = 'af7f9d8a59acf319ce60b33ae8f52ada12d518e4';
+const SHA = 'bbb786463a07d549c7a85726bb7a5e95ba1ced28';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
@@ -270,6 +270,16 @@ const FONTS = `@font-face{font-family:Tiro;font-style:normal;font-weight:400;fon
 @font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Hanken;font-style:normal;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+A720-A7FF}`;
 
+let EXTRA = null;
+async function loadExtra(env) {
+  if (EXTRA) return EXTRA;
+  try {
+    const r = await fetch(ORIGIN + '/data/verse-extra.json', { cf: { cacheTtl: 86400, cacheEverything: true } });
+    if (r.ok) EXTRA = await r.json();
+  } catch (e) {}
+  return EXTRA || {};
+}
+const cut = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '') + '…');
 async function versePage(env, ch, v) {
   const id = `${ch}.${v}`;
   const index = await loadIndex(env);
@@ -280,12 +290,14 @@ async function versePage(env, ch, v) {
   const vlink = (x) => '/v/' + x.id.replace('.', '-');
   const art = ART[(ch * 7 + v) % ART.length];
   const first = verse.en.split(/(?<=[.!?])\s/)[0];
-  const title = `Gita ${id}: ${first}`;
+  const ex = (await loadExtra(env))[id] || {};
+  const title = cut(`Bhagavad Gita ${id} Meaning: ${first}`, 60);
+  const desc = cut(`Bhagavad Gita ${id} (Chapter ${ch}, Verse ${v}) in plain English: "${verse.en}" What it means: ${verse.means}`, 158);
   const who = verse.speaker && verse.speaker !== 'Narrator' ? verse.speaker : '';
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(verse.en)}">
+<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="https://gitagen.com/v/${ch}-${v}">
 <meta property="og:site_name" content="Gita Gen"><meta property="og:type" content="article">
 <meta property="og:url" content="https://gitagen.com/v/${ch}-${v}">
@@ -310,7 +322,10 @@ h1{font-family:Tiro,serif;font-weight:400;text-shadow:0 1px 14px rgba(0,0,0,.45)
 .sa{font-family:Tiro,serif;font-size:18px;line-height:1.6;color:rgba(255,255,255,.86);white-space:pre-line}
 .ref{font-family:Tiro,serif;font-style:italic;color:rgba(255,255,255,.7);margin-top:8px;font-size:16px}
 .means{margin-top:26px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:16px;line-height:1.55;color:rgba(255,255,255,.92)}
-.means span{display:block;font-weight:600;font-size:13px;color:#E2B25A;margin-bottom:6px}
+.means h2{display:block;font-weight:600;font-size:13px;color:#E2B25A;margin-bottom:6px;font-family:inherit;letter-spacing:0}
+.means+.means{margin-top:12px}
+.words{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 14px}
+.words i{font-family:Tiro,serif;color:#fff}
 .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
 .btn{background:#1D6560;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 22px;border-radius:999px}
 .btn:focus-visible,.logo:focus-visible{outline:2px solid #E2B25A;outline-offset:3px}
@@ -327,10 +342,13 @@ ${who ? `<p class="who">${esc(who)}</p>` : ''}
 <div class="rule"></div>
 ${verse.sa ? `<p class="sa" lang="sa">${esc(verse.sa.replace(/[ ]*[।॥]+/g, '').trim())}</p>` : ''}
 <p class="ref">Bhagavad Gita ${id} · Chapter ${ch}${verse.title ? `, ${esc(verse.title)}` : ''}</p>
-<div class="means"><span>What it means</span>${esc(verse.means)}</div>
+<section class="means"><h2>What Bhagavad Gita ${id} means</h2>${esc(verse.means)}</section>
+${ex.t ? `<section class="means"><h2>In your life today</h2>${esc(ex.t)}</section>` : ''}
+${ex.w && ex.w.length ? `<section class="means"><h2>Key Sanskrit words</h2><ul class="words">${ex.w.map(([a, b]) => `<li><i lang="sa-Latn">${esc(a)}</i>: ${esc(b)}</li>`).join('')}</ul></section>` : ''}
 <div class="cta"><a class="btn" href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913">Pre-order free on iPhone</a><span class="when">Out on 14 January 2027. On Android? <a href="/#join" style="color:inherit">Get a beta invite</a>.</span></div>
 <nav class="pn" aria-label="More verses">${prev ? `<a href="${vlink(prev)}">&larr; ${prev.id}</a>` : '<span></span>'}<a href="/gita#ch${ch}">All 700 verses</a>${next ? `<a href="${vlink(next)}">${next.id} &rarr;</a>` : '<span></span>'}</nav>
 <p class="note">Plain English by Gita Gen. A draft under scholar review. <a href="/play" style="color:inherit">Play Real or Fake Gita?</a></p>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: `https://gitagen.com/v/${ch}-${v}`, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Gita Gen', url: 'https://gitagen.com/' }, about: { '@type': 'Book', name: 'Bhagavad Gita', inLanguage: 'sa' }, mainEntity: { '@type': 'Quotation', text: verse.en, ...(who ? { spokenByCharacter: { '@type': 'Person', name: who } } : {}), isPartOf: { '@type': 'Chapter', name: `Bhagavad Gita Chapter ${ch}${verse.title ? ': ' + verse.title : ''}`, position: ch } } }).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Bhagavad Gita', item: 'https://gitagen.com/gita' }, { '@type': 'ListItem', position: 2, name: 'Chapter ' + ch, item: 'https://gitagen.com/gita#ch' + ch }, { '@type': 'ListItem', position: 3, name: 'Verse ' + id }] }).replace(/</g, '\\u003c')}</script>
 </main></body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
