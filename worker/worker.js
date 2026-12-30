@@ -1,4 +1,4 @@
-const SHA = 'b6425015687cb39843316bb22b21c8125d6c28c6';
+const SHA = '4a1915947d64528dd532ad5a1c689cd923c1b29e';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
@@ -379,6 +379,8 @@ export default {
       return askCore({ question: url.searchParams.get('q') || '', device: 'preview', v: 2, name: url.searchParams.get('name') || '' }, env);
     }
     if (url.pathname === '/api/report' && request.method === 'POST') return report(request, env);
+    // Visitor's country (from Cloudflare) so the homepage can show App Store prices in local currency.
+    if (url.pathname === '/api/cc') return new Response(JSON.stringify({ cc: (request.cf && request.cf.country) || null }), { headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store' } });
     // Server switches for the app: GET /api/flags → JSON object from PRIVATE app:flags (e.g. {"sessions":false}).
     // Missing key or bad JSON → {} and the app keeps every feature on.
     if (url.pathname === '/api/flags' && request.method === 'GET') {

@@ -363,7 +363,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;paddin
 footer .brand{font-size:19px;margin-right:auto}
 footer a{text-decoration:none}footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){.player .fr img{animation:none!important}.mood-card img{transition:opacity .3s}}
-</style>
+.amt:empty{display:none}</style>
 <script>document.documentElement.classList.add('js')</script>
 <script>
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-ph]'); if (!a) return; try { posthog.capture(a.dataset.ph, { place: a.dataset.place || null, to: a.dataset.to || null }); } catch {} });
@@ -591,9 +591,9 @@ posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https
   <h2 id="price-h" class="rv">The price, before you download.</h2>
   <p class="sub">Try everything free for 14 days. We remind you two days before your trial ends, and you can cancel any time in your iPhone or Google Play settings.</p>
   <div class="plans rv">
-   <div class="plan main"><p class="nm">Yearly <span class="note">Best value</span></p><p class="amt">$39.99</p><p class="per">a year, after 14 days free</p><p>About 77 cents a week for all 700 verses, Ask the Gita, audio, comics, stories and widgets.</p></div>
-   <div class="plan"><p class="nm">Family</p><p class="amt">$59.99</p><p class="per">a year for up to 6 people, after 14 days free</p><p>Everything in Yearly, for the whole family.</p></div>
-   <div class="plan"><p class="nm">Monthly</p><p class="amt">$7.99</p><p class="per">a month, no trial</p><p>Everything in Yearly, if you’d rather not commit.</p></div>
+   <div class="plan main"><p class="nm">Yearly <span class="note">Best value</span></p><p class="amt" data-p="y"></p><p class="per">a year, after 14 days free</p><p><span data-wk></span>All 700 verses, Ask the Gita, audio, comics, stories and widgets.</p></div>
+   <div class="plan"><p class="nm">Family</p><p class="amt" data-p="f"></p><p class="per">a year for up to 6 people, after 14 days free</p><p>Everything in Yearly, for the whole family.</p></div>
+   <div class="plan"><p class="nm">Monthly</p><p class="amt" data-p="m"></p><p class="per">a month, no trial</p><p>Everything in Yearly, if you’d rather not commit.</p></div>
   </div>
   <div class="promise rv">
    <div><b>No ads, ever</b><span>Not between verses, not anywhere.</span></div>
@@ -601,7 +601,7 @@ posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https
    <div><b>Your data stays yours</b><span>We don’t sell it or share it with advertisers.</span></div>
    <div><b>Free verse links</b><span>Anything you share opens free.</span></div>
   </div>
-  <p class="fine">Prices in US dollars. The App Store and Google Play set the price in your country’s currency.</p>
+  <p class="fine" id="pfine">The App Store shows the exact price in your currency before you pay.</p>
  </div>
 </section>
 
@@ -630,7 +630,7 @@ posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https
   <p class="sub">Pre-order on the App Store and Gita Gen downloads to your iPhone on launch day. Pre-ordering costs nothing. On Android, send us your Gmail and we’ll add you to the beta.</p>
   <div class="ctas beta"><a class="as-badge" data-ph="preorder_click" data-place="join" data-to="ios" href="https://apps.apple.com/app/gita-gen-bhagavad-gita-daily/id6844852913" target="_blank" rel="noopener"><img src="/img/badge-preorder-app-store.svg" width="165" height="56" alt="Pre-order on the App Store"></a><a class="as-badge" data-ph="beta_click" data-place="join" data-to="android" href="mailto:hello@gitagen.com?subject=Android%20beta%20invite&amp;body=Please%20add%20me%20to%20the%20Gita%20Gen%20Android%20beta.%20My%20Gmail%20(the%20one%20on%20my%20Play%20Store)%3A%20"><img src="/img/badge-google-play.svg" width="189" height="56" alt="Get it on Google Play: Android beta invite"></a></div>
   <p class="sub" style="margin-top:34px">Or join the waitlist and we’ll email you on launch day.</p>
-  <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>$29.99 for their first year</b> (then $39.99 a year). We email your code on launch day. The offer ends 30 days after launch.</p>
+  <p class="sub fm"><b>Founding member price:</b> people on the waitlist get <b>a founding-member discount on their first year</b>. We email your code on launch day. The offer ends 30 days after launch.</p>
   <form class="f" id="f" novalidate>
    <label class="sr" for="email">Email address</label>
    <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
@@ -662,6 +662,18 @@ posthog.init('phc_nvzb6aRyEJddvDvGZQ7dFKburPJs5HbDYd95QKEBFUxd',{api_host:'https
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const PRICES = {"AE":["AED",29.99,149.99,229.99],"AF":["USD",1.99,12.99,17.99],"AG":["USD",7.99,39.99,59.99],"AI":["USD",7.99,39.99,59.99],"AL":["USD",5.99,29.99,39.99],"AM":["USD",5.99,29.99,39.99],"AO":["USD",1.99,12.99,17.99],"AR":["USD",3.99,19.99,34.99],"AT":["EUR",8.99,44.99,69.99],"AU":["AUD",12.99,59.99,99.99],"AZ":["USD",5.99,29.99,39.99],"BA":["EUR",4.99,24.99,39.99],"BB":["USD",9.99,49.99,69.99],"BE":["EUR",8.99,44.99,69.99],"BF":["USD",1.99,12.99,17.99],"BG":["EUR",8.99,44.99,69.99],"BH":["USD",8.99,39.99,69.99],"BJ":["USD",2.99,14.99,19.99],"BM":["USD",7.99,39.99,59.99],"BN":["USD",7.99,39.99,59.99],"BO":["USD",1.99,12.99,17.99],"BR":["BRL",29.9,129.9,199.9],"BS":["USD",8.99,39.99,69.99],"BT":["USD",1.99,12.99,17.99],"BW":["USD",4.99,19.99,39.99],"BY":["USD",5.99,29.99,39.99],"BZ":["USD",3.99,19.99,34.99],"CA":["CAD",9.99,49.99,79.99],"CD":["USD",1.99,12.99,17.99],"CG":["USD",2.99,14.99,19.99],"CH":["CHF",7.0,35.0,50.0],"CI":["USD",2.99,14.99,19.99],"CL":["CLP",9990,49990,69990],"CM":["USD",2.99,14.99,19.99],"CN":["CNY",28.0,168.0,228.0],"CO":["COP",14900.0,79900.0,129900.0],"CR":["USD",7.99,39.99,59.99],"CV":["USD",3.99,19.99,34.99],"CY":["EUR",8.99,44.99,69.99],"CZ":["CZK",199.0,999.0,1490.0],"DE":["EUR",8.99,44.99,69.99],"DK":["DKK",69.0,349.0,499.0],"DM":["USD",3.99,19.99,34.99],"DO":["USD",3.99,19.99,34.99],"DZ":["USD",3.99,19.99,34.99],"EC":["USD",3.99,19.99,34.99],"EE":["EUR",8.99,44.99,69.99],"EG":["EGP",149.99,799.99,1299.99],"ES":["EUR",8.99,44.99,69.99],"FI":["EUR",8.99,44.99,69.99],"FJ":["USD",3.99,19.99,34.99],"FM":["USD",3.99,19.99,34.99],"FR":["EUR",8.99,44.99,69.99],"GA":["USD",3.99,19.99,34.99],"GB":["GBP",7.99,39.99,59.99],"GD":["USD",3.99,19.99,34.99],"GE":["USD",5.99,29.99,39.99],"GH":["USD",2.99,14.99,19.99],"GM":["USD",1.99,12.99,17.99],"GR":["EUR",8.99,44.99,69.99],"GT":["USD",3.99,19.99,34.99],"GW":["USD",1.99,12.99,17.99],"GY":["USD",7.99,39.99,59.99],"HK":["HKD",58.0,288.0,488.0],"HN":["USD",1.99,12.99,17.99],"HR":["EUR",8.99,44.99,69.99],"HU":["HUF",3490,17990,24990],"ID":["IDR",79000,399000,599000],"IE":["EUR",8.99,44.99,69.99],"IL":["ILS",24.9,119.9,199.9],"IN":["INR",99.0,499.0,799.0],"IQ":["USD",3.99,19.99,34.99],"IS":["USD",9.99,49.99,69.99],"IT":["EUR",8.99,44.99,69.99],"JM":["USD",3.99,19.99,34.99],"JO":["USD",3.99,19.99,34.99],"JP":["JPY",1300,6000,10000],"KE":["USD",2.99,14.99,19.99],"KG":["USD",2.99,12.99,19.99],"KH":["USD",2.99,12.99,19.99],"KN":["USD",7.99,39.99,59.99],"KR":["KRW",12000,66000,99000],"KW":["USD",7.99,39.99,59.99],"KY":["USD",7.99,39.99,59.99],"KZ":["KZT",2990.0,12990.0,19990.0],"LA":["USD",2.99,12.99,19.99],"LB":["USD",1.99,12.99,17.99],"LC":["USD",3.99,19.99,34.99],"LK":["USD",3.99,19.99,34.99],"LR":["USD",1.99,12.99,17.99],"LT":["EUR",8.99,44.99,69.99],"LU":["EUR",8.99,44.99,69.99],"LV":["EUR",8.99,44.99,69.99],"LY":["USD",3.99,19.99,34.99],"MA":["USD",2.99,14.99,19.99],"MD":["USD",5.99,29.99,39.99],"ME":["EUR",3.99,19.99,34.99],"MG":["USD",1.99,12.99,17.99],"MK":["USD",3.99,19.99,34.99],"ML":["USD",1.99,12.99,17.99],"MM":["USD",1.99,12.99,17.99],"MN":["USD",3.99,19.99,34.99],"MO":["USD",7.99,39.99,59.99],"MR":["USD",1.99,12.99,17.99],"MS":["USD",7.99,39.99,59.99],"MT":["EUR",8.99,44.99,69.99],"MU":["USD",5.99,29.99,39.99],"MV":["USD",3.99,19.99,34.99],"MW":["USD",1.99,12.99,17.99],"MX":["MXN",99.0,499.0,799.0],"MY":["MYR",19.9,99.9,149.9],"MZ":["USD",1.99,12.99,17.99],"NA":["USD",1.99,12.99,17.99],"NE":["USD",1.99,12.99,17.99],"NG":["NGN",3900.0,19900.0,29900.0],"NI":["USD",1.99,12.99,17.99],"NL":["EUR",8.99,44.99,69.99],"NO":["NOK",99.0,499.0,799.0],"NP":["USD",2.99,14.99,19.99],"NR":["USD",7.99,39.99,59.99],"NZ":["NZD",14.99,69.99,99.99],"OM":["USD",7.99,39.99,59.99],"PA":["USD",7.99,39.99,59.99],"PE":["PEN",19.9,99.9,129.9],"PG":["USD",1.99,12.99,17.99],"PH":["PHP",299.0,1290.0,1990.0],"PK":["PKR",700.0,2900.0,4900.0],"PL":["PLN",39.99,199.99,299.99],"PT":["EUR",8.99,44.99,69.99],"PW":["USD",7.99,39.99,59.99],"PY":["USD",3.99,19.99,34.99],"QA":["QAR",29.99,149.99,199.99],"RO":["RON",39.99,199.99,299.99],"RS":["EUR",4.99,24.99,39.99],"RU":["RUB",699.0,3490.0,4990.0],"RW":["USD",2.99,14.99,19.99],"SA":["SAR",34.99,179.99,249.99],"SB":["USD",1.99,12.99,17.99],"SC":["USD",7.99,39.99,59.99],"SE":["SEK",99.0,499.0,799.0],"SG":["SGD",9.98,59.98,89.98],"SI":["EUR",8.99,44.99,69.99],"SK":["EUR",8.99,44.99,69.99],"SL":["USD",1.99,12.99,17.99],"SN":["USD",2.99,14.99,19.99],"SR":["USD",4.99,19.99,39.99],"ST":["USD",1.99,12.99,17.99],"SV":["USD",3.99,19.99,34.99],"SZ":["USD",1.99,12.99,17.99],"TC":["USD",7.99,39.99,59.99],"TD":["USD",1.99,12.99,17.99],"TH":["THB",179.0,799.0,999.0],"TJ":["USD",2.99,12.99,19.99],"TM":["USD",3.99,19.99,34.99],"TN":["USD",1.99,12.99,17.99],"TO":["USD",3.99,19.99,34.99],"TR":["TRY",299.99,1299.99,1999.99],"TT":["USD",7.99,39.99,59.99],"TW":["TWD",290,1290,1990],"TZ":["TZS",7900.0,29900.0,49900.0],"UA":["USD",5.99,29.99,39.99],"UG":["USD",2.99,14.99,19.99],"US":["USD",7.99,39.99,59.99],"UY":["USD",7.99,39.99,59.99],"UZ":["USD",2.99,12.99,19.99],"VC":["USD",3.99,19.99,34.99],"VE":["USD",1.99,12.99,17.99],"VG":["USD",7.99,39.99,59.99],"VN":["VND",129000,699000,999000],"VU":["USD",1.99,12.99,17.99],"XK":["EUR",4.99,24.99,39.99],"YE":["USD",1.99,12.99,17.99],"ZA":["ZAR",79.99,399.99,599.99],"ZM":["USD",2.99,14.99,19.99],"ZW":["USD",2.99,14.99,19.99]}; // App Store prices by country (from App Store Connect, 30 Dec 2026; India from 31 Dec)
+let PR = null;
+const money = (n, cur) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style:'currency', currency:cur, minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n); } catch { return cur + ' ' + n; } };
+const planLabel = (k, base) => { if (!PR) return base; const i = {m:1,y:2,f:3}[k]; return base + ', ' + money(PR[i], PR[0]) + (k === 'm' ? ' a month' : ' a year'); };
+function showPrices(cc){
+ PR = PRICES[cc] || null; if (!PR) return;
+ $$('[data-p]').forEach(el => { el.textContent = money(PR[{m:1,y:2,f:3}[el.dataset.p]], PR[0]); });
+ const wk = Math.round(PR[2] / 52 * 100) / 100, w = $('[data-wk]'); if (w) w.textContent = 'About ' + money(wk, PR[0]).replace(/\.00(?=\D*$)/, '') + ' a week. ';
+ let name = cc; try { name = new Intl.DisplayNames([navigator.language || 'en'], { type:'region' }).of(cc); } catch {}
+ const f = $('#pfine'); if (f) f.textContent = 'App Store prices for ' + name + '. You see the exact price before you pay, and you can cancel any time.';
+}
+fetch('/api/cc', { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(j => j && showPrices(j.cc)).catch(() => {});
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* hero phone: cycles through the app's screens; the tabs jump to one; it pauses on hover and off screen */
@@ -782,9 +794,10 @@ f.addEventListener('submit', async e => { e.preventDefault();
 const Q = [['heard','Where did you find us?',[['tiktok','TikTok'],['instagram','Instagram'],['friend','A friend or family'],['search','Google or App Store'],['other','Somewhere else']]],
  ['gen','Which sounds most like you?',[['2nd','I grew up here, my parents moved'],['1st','I moved here myself'],['3rd','My grandparents moved'],['curious','Not Hindu, just curious']]],
  ['language','Stories in which language?',[['en','English'],['hi','Hindi'],['gu','Gujarati'],['pa','Punjabi'],['ta','Tamil'],['te','Telugu'],['bn','Bengali'],['mr','Marathi']]],
- ['price','If the full app cost this, what would you pick?',[['free','Free version only'],['monthly_7.99','$7.99 a month'],['yearly_39.99','$39.99 a year'],['family_59.99','$59.99 a year for the family'],['unsure','Not sure yet']]]];
+ ['price','If the full app cost this, what would you pick?',[['free','Free version only'],['monthly_7.99',planLabel('m','Monthly plan')],['yearly_39.99',planLabel('y','Yearly plan')],['family_59.99',planLabel('f','Family plan, up to 6 people')],['unsure','Not sure yet']]]];
 const ans = {};
 function survey(){
+ Q[3][2][1][1]=planLabel('m','Monthly plan'); Q[3][2][2][1]=planLabel('y','Yearly plan'); Q[3][2][3][1]=planLabel('f','Family plan, up to 6 people');
  const box = $('#box');
  box.innerHTML = `<div class="survey"><h3>You’re on the list.</h3><p class="sub" style="font-size:17px;margin-top:8px">Four quick taps help us build it for you.</p>${Q.map(q => `<div class="q"><p>${esc(q[1])}</p><div class="opts" data-k="${q[0]}">${q[2].map(o => `<button type="button" data-v="${o[0]}" aria-pressed="false">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}<div class="row"><button class="go" type="button" id="go">Send answers</button><button class="skip" type="button" id="skip">Skip</button></div></div>`;
  box.querySelectorAll('.opts').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); ans[g.dataset.k] = b.dataset.v; }));
