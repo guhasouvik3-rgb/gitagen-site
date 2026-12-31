@@ -454,6 +454,7 @@ export default {
       return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' } });
     }
     if (/^\/tt\/?$/i.test(url.pathname)) return Response.redirect('https://gitagen.com/ios?utm_source=tiktok&utm_medium=organic&utm_campaign=tt_link', 302);
+    if (/^\/wa\/?$/i.test(url.pathname)) return Response.redirect('https://whatsapp.com/channel/0029VbE0h9AJJhzadxmbzD2e', 302);
     const L = { i1:['instagram','acct1'], i2:['instagram','acct2'], i3:['instagram','acct3'], i4:['instagram','acct4'], t1:['tiktok','acct1'], t2:['tiktok','acct2'], t3:['tiktok','acct3'], t4:['tiktok','acct4'], f1:['facebook','page'], f2:['facebook','post'], y1:['youtube','channel'], y2:['youtube','shorts'] };
     const k = url.pathname.replace(/^\/|\/$/g, '').toLowerCase();
     if (L[k]) return Response.redirect('https://gitagen.com/?utm_source=' + L[k][0] + '&utm_medium=social&utm_campaign=' + L[k][1], 302);
