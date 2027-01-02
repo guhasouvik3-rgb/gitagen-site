@@ -1,4 +1,4 @@
-const SHA = 'b73093b21e11a799966ac0b810db676931825432';
+const SHA = 'b48c2894024ba6f2bbd22ee4fe2288aa466b095e';
 const EVENTS_RPC = 'https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/rpc/log_events';
 const EVENTS_KEY = 'sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf'; // Supabase publishable key (public; the same one ships in the app)
 const ORIGIN = 'https://raw.githubusercontent.com/guhasouvik3-rgb/gitagen-site/' + SHA;
@@ -445,6 +445,8 @@ export default {
     const au = AUDIO_RE.exec(url.pathname);
     if (au && (request.method === 'GET' || request.method === 'HEAD')) return serveAudio(request, env, `${au[1]}/${au[2]}.m4a`);
 
+    const cm = /^\/c\/([a-z0-9._-]{2,40})\/?$/i.exec(url.pathname);
+    if (cm) return Response.redirect(`${url.origin}/ios?utm_source=creator&utm_medium=affiliate&utm_campaign=${cm[1].toLowerCase()}`, 302);
     if (/^\/ios\/?$/i.test(url.pathname)) {
       // Meta (AS32934) and other crawlers load this page to check ads; don't count them as taps.
       const asn = Number((request.cf && request.cf.asn) || 0);
