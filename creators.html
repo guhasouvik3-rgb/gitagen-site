@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create for Gita Gen: earn from every subscription your videos bring</title>
+<meta name="description" content="Make short videos about the Bhagavad Gita and Gita Gen. Get your own link and code, and earn 25% of every subscription payment from people you bring, for their first 12 months.">
+<link rel="canonical" href="https://gitagen.com/creators">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Tiro;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Tiro;font-weight:400;font-display:swap;unicode-range:U+0900-097F;src:url(https://cdn.jsdelivr.net/npm/@fontsource/tiro-devanagari-sanskrit@5.3.1/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format('woff2')}
+@font-face{font-family:Hanken;font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/files/hanken-grotesk-latin-wght-normal.woff2) format('woff2-variations')}
+body{margin:0;font:400 17.5px/1.65 Hanken,system-ui,sans-serif;color:#161C33;background:#fff;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:48px 24px 80px}
+a{color:#1D6560}
+:focus-visible{outline:2px solid #1D6560;outline-offset:3px;border-radius:4px}
+.home{font-family:Tiro,Georgia,serif;font-size:22px;color:#161C33;text-decoration:none}
+h1{font-family:Tiro,Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:48px 0 8px}
+h2{font-family:Tiro,Georgia,serif;font-weight:400;font-size:28px;margin:56px 0 8px}
+h3{font-size:17.5px;font-weight:650;margin:24px 0 4px}
+p,li{color:#4A5068;max-width:680px}
+.lede{font-size:19px}
+.d{color:#7B8094;font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin:20px 0}
+.tile{text-decoration:none;color:inherit;border:1px solid #E6E3DC;border-radius:16px;overflow:hidden;background:#fff}
+.tile .art{aspect-ratio:1;display:grid;place-items:center}
+.tile .art img{max-width:62%;max-height:62%}
+.tile .art img.full{max-width:100%;max-height:100%}
+.tile p{margin:0;padding:12px 14px 14px;font-size:15px;line-height:1.45}
+.tile p b{color:#161C33;font-weight:600;display:block}
+.sw{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));margin:16px 0}
+.sw div{border:1px solid #E6E3DC;border-radius:14px;overflow:hidden;font-size:14px;line-height:1.4}
+.sw i{display:block;height:72px}
+.sw span{display:block;padding:9px 12px 11px;color:#4A5068}
+.sw b{display:block;color:#161C33;font-weight:600}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));margin:20px 0}
+.shots a{display:block;text-decoration:none;font-size:14px;color:#4A5068}
+.shots img{width:100%;border-radius:14px;display:block;margin-bottom:6px;background:#0E1328}
+.type{border:1px solid #E6E3DC;border-radius:16px;padding:18px 20px;margin:12px 0}
+.type .s{font-family:Tiro,Georgia,serif;font-size:34px;line-height:1.2;color:#161C33}
+.type .h{font-weight:800;font-size:30px;line-height:1.2;color:#161C33;letter-spacing:-.01em}
+.copy{position:relative;border:1px solid #E6E3DC;border-radius:14px;padding:14px 16px;margin:10px 0;background:#FBFAF7}
+.copy p{margin:0;color:#161C33;white-space:pre-line}
+.copy button{position:absolute;top:10px;right:10px;font:600 13px Hanken,system-ui,sans-serif;color:#1D6560;background:#fff;border:1px solid #D9E6E4;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.copy .n{display:block;font-size:13px;color:#7B8094;margin-bottom:4px;padding-right:76px}
+ul.rules{padding-left:20px}
+ul.rules li{margin:6px 0}
+</style>
+<style>
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:20px 0}
+.steps div{border:1px solid #E6E3DC;border-radius:16px;padding:16px 18px}
+.steps b{display:block;color:#161C33;margin-bottom:4px}
+.big{font-family:Tiro,Georgia,serif;font-size:56px;line-height:1;color:#1D6560;margin:8px 0}
+form{display:grid;gap:12px;max-width:560px;margin:20px 0}
+label{font-size:15px;font-weight:600;color:#161C33;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 13px;border:1px solid #D4D7E0;border-radius:10px;background:#fff;color:#161C33}
+textarea{min-height:90px;resize:vertical}
+button.go{font:700 17px Hanken,system-ui,sans-serif;background:#1D6560;color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;min-height:48px}
+button.go:disabled{opacity:.6}
+#msg{min-height:1.5em;color:#1D6560;font-weight:600}
+.small{font-size:14px;color:#7B8094}
+</style>
+</head><body><main>
+<p><a class="home" href="/">Gita Gen</a></p>
+<h1>Create for Gita Gen</h1>
+<p class="lede">Love the Bhagavad Gita and like talking on camera? Make short videos about it, share your own Gita Gen link, and earn a share of every subscription you bring in. No follower minimum. No upfront contract.</p>
+
+<div class="big">25%</div>
+<p>of every subscription payment we receive from the people you bring, for their first 12 months.</p>
+
+<h2>How it works</h2>
+<div class="steps">
+<div><b>1. Apply</b>Tell us who you are and where you post. It takes a minute.</div>
+<div><b>2. Get your link and code</b>We send you a personal link and a code, plus free Premium so you can use the app yourself.</div>
+<div><b>3. Post what you love</b>Reels, TikToks, Shorts, Stories: your style, your words. Put your link or code in your bio or caption.</div>
+<div><b>4. Get paid monthly</b>When someone subscribes through your link or code, you earn 25% of what we receive, every month, for a year.</div>
+</div>
+
+<h2>The details</h2>
+<ul class="rules">
+<li><b>What you earn:</b> 25% of the money Gita Gen actually receives (after Apple or Google take their share and after refunds) from each subscriber you bring, for their first 12 months.</li>
+<li><b>When you are paid:</b> once a month, after the app store pays us (usually about 45 days after the month ends). Minimum payout CAD 20; anything less rolls over to the next month.</li>
+<li><b>How you are paid:</b> PayPal, or UPI in India.</li>
+<li><b>Tracking:</b> your personal link and code tell us which subscribers came from you. You can ask us for your numbers any time.</li>
+<li><b>Free Premium:</b> every approved creator gets Gita Gen Premium free for a year.</li>
+<li><b>No upfront payment:</b> this is commission only, so post as much or as little as you like.</li>
+</ul>
+
+<h2>A few rules</h2>
+<ul class="rules">
+<li>Label your posts as paid: use the platform's paid-partnership tag or #ad.</li>
+<li>Quote verses from the app's translation, word for word. We will send you favourites.</li>
+<li>Be honest: no made-up results, no promises of what the Gita will do for someone, no fake reviews.</li>
+<li>Be respectful of Krishna, the Gita and every faith. No politics.</li>
+<li>No spam: don't post your link under other people's videos or in groups you don't run.</li>
+</ul>
+
+<h2 id="apply">Apply</h2>
+<form id="f" novalidate>
+<label>Your name<input id="name" autocomplete="name" maxlength="80" required></label>
+<label>Email<input id="email" type="email" autocomplete="email" maxlength="160" required></label>
+<label>Where you post<select id="platform"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="facebook">Facebook</option><option value="other">Somewhere else</option></select></label>
+<label>Your handle or profile link<input id="handle" maxlength="200" placeholder="@yourname" required></label>
+<label>Country<input id="country" autocomplete="country-name" maxlength="60"></label>
+<label>What would you make a video about? <span class="small">(optional)</span><textarea id="why" maxlength="600"></textarea></label>
+<button class="go" type="submit">Apply to create</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+<p class="small">We reply within a few days. Questions: <a href="mailto:hello@gitagen.com?subject=Creator%20programme">hello@gitagen.com</a>. We only use your details to run the creator programme (see our <a href="/privacy">privacy policy</a>). Gita Gen may change or end the programme with 30 days' notice; earnings already made are always paid.</p>
+</main>
+<script>
+const KEY='sb_publishable_MfofA1mXhR7p8PGu1-lfuA_Z5tJ4lmf', URL0='https://jvejfugtqllxmmokpmqy.supabase.co/rest/v1/creator_applications';
+const $=s=>document.querySelector(s), f=$('#f'), msg=$('#msg'), btn=f.querySelector('button');
+f.addEventListener('submit', async e=>{e.preventDefault();
+ const row={name:$('#name').value.trim(), email:$('#email').value.trim().toLowerCase(), handle:$('#handle').value.trim(), platform:$('#platform').value, country:$('#country').value.trim()||null, why:$('#why').value.trim()||null, utm_source:new URLSearchParams(location.search).get('utm_source')};
+ if(!row.name){msg.textContent='Please add your name.';$('#name').focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)){msg.textContent='Enter an email like you@example.com.';$('#email').focus();return}
+ if(row.handle.length<2){msg.textContent='Add your handle or profile link.';$('#handle').focus();return}
+ btn.disabled=true; msg.textContent='Sending…';
+ try{const r=await fetch(URL0,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok) throw 0; f.reset(); msg.textContent='Thank you! We got your application and will email you within a few days.';}
+ catch(_){msg.textContent='That did not go through. Please try again, or email hello@gitagen.com.';}
+ btn.disabled=false;});
+</script>
+</body></html>
